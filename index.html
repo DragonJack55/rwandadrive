@@ -1,0 +1,4876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>RwandaDrive — Ikizamini cy'Gutwara</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Nunito Sans',sans-serif;background:#e5e7eb;min-height:100vh;display:flex;justify-content:center;align-items:flex-start}
+:root{
+  --green:#58CC02;--green-d:#46A302;--green-bg:#F0FDE4;
+  --blue:#1CB0F6;--blue-d:#0FA4E8;
+  --red:#FF4B4B;--red-d:#E53935;
+  --orange:#FF9600;--orange-d:#E08500;
+  --yellow:#FFC800;--purple:#CE82FF;
+  --bg:#F7F7F7;--surface:#fff;--border:#E5E5E5;
+  --text:#3C3C3C;--muted:#777;--light:#AAA;
+  --r:12px;--rl:20px;--rxl:24px;
+  --font:'Nunito',sans-serif;--body:'Nunito Sans',sans-serif;
+}
+#app{width:100%;max-width:480px;min-height:100vh;background:#fff;position:relative;box-shadow:0 0 40px rgba(0,0,0,.15);margin:0 auto}
+.page{padding:16px 16px 90px}
+.top-nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:2px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--font);font-weight:900;font-size:20px;color:var(--green);display:flex;align-items:center;gap:6px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:2px solid var(--border);display:flex;height:68px;z-index:100}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:none;cursor:pointer;font-family:var(--font);font-weight:800;font-size:10px;color:var(--light);padding:8px 4px;transition:color .15s}
+.nav-btn.active{color:var(--green)}
+.nav-btn svg{width:24px;height:24px}
+.btn{font-family:var(--font);font-weight:900;font-size:16px;border:none;border-radius:var(--rl);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;transition:transform .1s,filter .1s;letter-spacing:.3px}
+.btn:active{transform:scale(.97)}
+.btn-green{background:var(--green);color:#fff;border-bottom:4px solid var(--green-d);margin-bottom:12px}
+.btn-green:hover{filter:brightness(1.05)}
+.btn-blue{background:var(--blue);color:#fff;border-bottom:4px solid var(--blue-d);margin-bottom:12px}
+.btn-red{background:var(--red);color:#fff;border-bottom:4px solid var(--red-d);margin-bottom:12px}
+.btn-outline{background:transparent;border:2px solid var(--border);color:var(--text);margin-bottom:12px}
+.btn-dark{background:#1A1A2E;color:#fff;border-bottom:4px solid #0A0A1A;margin-bottom:12px;font-size:17px}
+.card{background:#fff;border:2px solid var(--border);border-radius:var(--rl);padding:14px;margin-bottom:12px}
+.prog{background:var(--border);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:var(--green);border-radius:99px;transition:width .5s cubic-bezier(.34,1.56,.64,1)}
+.pill{border-radius:99px;font-family:var(--font);font-weight:900;font-size:12px;padding:4px 12px;display:inline-flex;align-items:center;gap:4px;border:none;cursor:pointer}
+.pill-orange{background:linear-gradient(135deg,#FF6B35,#FF9600);color:#fff}
+.pill-green{background:var(--green-bg);color:var(--green-d)}
+.pill-lang{background:var(--bg);border:2px solid var(--border);color:var(--text);font-family:var(--font);font-weight:800;font-size:12px}
+.stat-box{background:var(--bg);border:2px solid var(--border);border-radius:var(--rl);padding:10px 8px;text-align:center}
+.stat-val{font-family:var(--font);font-weight:900;font-size:22px}
+.stat-lbl{font-size:10px;color:var(--light);font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.lvl-card{background:var(--green-bg);border:2px solid var(--green);border-radius:var(--rl);padding:13px 15px;margin-bottom:14px}
+.goal-card{background:#fff;border:2px solid var(--border);border-radius:var(--rl);padding:13px 15px;margin-bottom:14px;display:flex;align-items:center;gap:13px}
+.lock-card{background:var(--bg);border:2px dashed var(--border);border-radius:var(--rl);padding:18px;text-align:center;margin-bottom:12px}
+.cat-card{display:flex;align-items:center;gap:14px;padding:14px;border:2px solid var(--border);border-radius:var(--rxl);margin-bottom:10px;cursor:pointer;transition:transform .15s,box-shadow .15s;background:#fff}
+.cat-card:active{transform:scale(.98)}
+.cat-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.cat-card *{pointer-events:none}
+.cat-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.opt-btn{width:100%;background:#fff;border:2px solid var(--border);border-radius:var(--rl);padding:15px 14px;text-align:left;font-family:var(--font);font-size:14px;font-weight:800;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:10px;margin-bottom:10px;transition:border-color .15s,background .15s;line-height:1.4}
+.opt-btn:hover:not(:disabled){border-color:var(--blue);background:#F0F9FF}
+.opt-btn.correct{border-color:var(--green)!important;background:var(--green-bg)!important;color:var(--green-d);border-bottom-width:3px}
+.opt-btn.wrong{border-color:var(--red)!important;background:#FFF0F0!important;color:var(--red);border-bottom-width:3px}
+.opt-btn.selected{border-color:var(--blue);background:#EFF9FF}
+.opt-letter{width:32px;height:32px;border-radius:50%;background:var(--bg);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;flex-shrink:0}
+.opt-btn.correct .opt-letter{background:var(--green);border-color:var(--green);color:#fff}
+.opt-btn.wrong .opt-letter{background:var(--red);border-color:var(--red);color:#fff}
+.opt-btn.selected .opt-letter{background:var(--blue);border-color:var(--blue);color:#fff}
+.feedback-bar{padding:18px 16px 24px;animation:slideUp .25s ease}
+.feedback-bar.ok{background:var(--green-bg);border-top:4px solid var(--green)}
+.feedback-bar.bad{background:#FFF0F0;border-top:4px solid var(--red)}
+.feedback-title{font-family:var(--font);font-size:18px;font-weight:900;margin-bottom:4px}
+.feedback-bar.ok .feedback-title{color:var(--green-d)}
+.feedback-bar.bad .feedback-title{color:var(--red-d)}
+.feedback-exp{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:14px}
+.hearts{display:flex;gap:2px}
+.heart-ico{font-size:20px}
+.heart-ico.empty{filter:grayscale(1) opacity(.25)}
+.exam-bar{background:#1A1A2E;padding:10px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50}
+.timer{font-family:var(--font);font-weight:900;font-size:20px;color:var(--yellow)}
+.timer.warn{color:var(--red);animation:pulse .6s infinite}
+.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--blue));margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:900;font-size:28px;color:#fff}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat-tile{background:var(--bg);border-radius:var(--rl);padding:14px;border:2px solid var(--border)}
+.stat-tile-val{font-family:var(--font);font-weight:900;font-size:24px}
+.stat-tile-lbl{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
+.badge-row{display:flex;align-items:center;gap:10px;padding:11px 12px;background:var(--bg);border-radius:var(--r);margin-bottom:8px;border:2px solid transparent}
+.badge-row.earned{border-color:var(--green);background:var(--green-bg)}
+.badge-row.locked{opacity:.45}
+.q-card{background:#fff;border:2px solid var(--border);border-radius:var(--rxl);padding:22px 16px;margin-bottom:16px}
+.q-text{font-family:var(--font);font-size:18px;font-weight:900;line-height:1.45;color:var(--text)}
+.tab-switch{display:flex;background:var(--bg);border-radius:var(--rl);padding:4px;margin-bottom:22px}
+.tab-btn{flex:1;padding:10px;border:none;background:transparent;cursor:pointer;font-family:var(--font);font-weight:800;font-size:14px;border-radius:var(--r);color:var(--muted);transition:all .2s}
+.tab-btn.active{background:#fff;color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.input-wrap{margin-bottom:14px}
+.input-wrap label{display:block;font-family:var(--font);font-weight:800;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
+.input-wrap input{width:100%;padding:13px 14px;border:2px solid var(--border);border-radius:var(--r);font-family:var(--body);font-size:15px;outline:none;transition:border-color .2s;color:var(--text)}
+.input-wrap input:focus{border-color:var(--blue)}
+.err-box{background:#FFF0F0;border:2px solid var(--red);border-radius:var(--r);padding:11px 14px;margin-bottom:14px;color:var(--red);font-weight:700;font-size:13px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:200;animation:fadeIn .2s}
+.modal{background:#fff;border-radius:var(--rxl) var(--rxl) 0 0;padding:30px 22px 48px;width:100%;max-width:480px;text-align:center;animation:slideUp .3s}
+.xp-toast{position:fixed;top:72px;right:16px;background:var(--yellow);color:#7A5000;font-family:var(--font);font-weight:900;font-size:17px;padding:7px 18px;border-radius:99px;z-index:300;pointer-events:none;animation:xpPop 1.6s ease forwards}
+.confetti-p{position:fixed;border-radius:2px;pointer-events:none;z-index:400;animation:conf 1s ease forwards}
+.auth-hero{background:linear-gradient(150deg,var(--green) 0%,var(--blue) 100%);padding:52px 24px 44px;text-align:center;color:#fff}
+.auth-hero h1{font-family:var(--font);font-size:32px;font-weight:900;margin-bottom:6px}
+.complete-wrap{padding:44px 20px;text-align:center}
+.big-emoji{font-size:88px;margin-bottom:16px;display:block;animation:popIn .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes slideUp{from{transform:translateY(22px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes popIn{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes xpPop{0%{transform:translateY(0) scale(.8);opacity:0}20%{transform:translateY(-10px) scale(1.1);opacity:1}70%{opacity:1}100%{transform:translateY(-44px);opacity:0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes conf{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(-140px) rotate(720deg);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shake{animation:shake .35s ease}
+.slide-up{animation:slideUp .3s ease}
+.fade-in{animation:fadeIn .3s ease}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+
+const QS = [
+  {
+    "id": 1,
+    "q": "Ikinyabiziga cyose cyangwa ibinyabiziga bigenda bigomba kugira:",
+    "opts": [
+      "Umuyobozi",
+      "Umuherekeza",
+      "A na B ni ibisubizo by’ukuri",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 2,
+    "q": "Ijambo “akayira” bivuga inzira nyabagendwa ifunganye yagenewe gusa:",
+    "opts": [
+      "Abanyamaguru",
+      "Ibinyabiziga bigendera ku biziga bibiri",
+      "A na B ni ibisubizo by’ukuri",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 3,
+    "q": "Umurongo uciyemo uduce umenyesha ahegereye umurongo ushobora kuzuzwa n’uturanga gukata tw’ibara ryera utwo turanga cyerekezo tumenyesha :",
+    "opts": [
+      "Igisate cy’umuhanda abayobozi bagomba gukurikira",
+      "Ahegereye umurongo ukomeje",
+      "Igabanurwa ry’umubare w’ibisate by’umuhanda mu cyerekezo bajyamo",
+      "A na C nibyo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 4,
+    "q": "Ahantu ho kugendera mu muhanda herekanwa n’ibimenyetso bimurika ibinyabiziga ntibishobora kuhagenda :",
+    "opts": [
+      "Biteganye",
+      "Ku murongo umwe",
+      "A na B nibyo",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 5,
+    "q": "Ibinyabiziga bikurikira bigomba gukorerwa isuzumwa buri mwaka:",
+    "opts": [
+      "Ibinyabiziga bigenewe gutwara abagenzi muri rusange",
+      "Ibinyabiziga bigenewe gutwara ibintu birengeje toni 3.5",
+      "Ibinyabiziga bigenewe kwigisha gutwara",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 6,
+    "q": "Ubugari bwa romoruki ikuruwe n’ikinyamitende itatu ntibugomba kurenza ibipimo bikurikira:",
+    "opts": [
+      "cm75",
+      "cm125",
+      "cm265",
+      "Nta gisubizo cy’ukuri"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 7,
+    "q": "Uburebure bw’ibinyabiziga bikurikira ntibugomba kurenga metero 11 :",
+    "opts": [
+      "Ibifite umutambiko umwe uhuza imipira",
+      "Ibifite imitambiko ibiri ikurikiranye mu bugari bwayo",
+      "Makuzungu",
+      "Nta gisubizo cy’ukuri"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 8,
+    "q": "Ikinyabiziga kibujijwe guhagarara akanya kanini aha hakurikira :",
+    "opts": [
+      "Ahatarengeje metero 1 imbere cyangwa inyuma y’ikinyabiziga gihagaze akanya gato cyangwa kanini :",
+      "Ahantu hari ibimenyetso bibuza byabugenewe",
+      "Aho abanyamaguru banyura mu muhanda ngo bakikire inkomyi",
+      "Ibisubizo byose nibyo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 9,
+    "q": "Kunyuranaho bikorerwa:",
+    "opts": [
+      "Mu ruhande rw’iburyo gusa",
+      "Igihe cyose ni ibumoso",
+      "Iburyo iyo unyura ku nyamaswa",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 10,
+    "q": "Icyapa cyerekana umuvuduko ntarengwa ikinyabiziga kitagomba kurenza gishyirwa gusa ku binyabiziga bifite uburemere ntarengwa bukurikira:",
+    "opts": [
+      "Burenga toni 1",
+      "Burenga toni 2",
+      "Burenga toni 24",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 11,
+    "q": "Ahatari mu nsisiro umuvuduko ntarengwa mu isaha wa velomoteri ni:",
+    "opts": [
+      "Km50",
+      "Km40",
+      "Km30",
+      "Nta gisubizo cy’ukuri"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 12,
+    "q": "Umuyobozi ugenda mu muhanda igihe ubugari bwawo budatuma anyuranaho nta nkomyi ashobora kunyura mu kayira k’abanyamaguru ariko amaze kureba ibi bikurikira:",
+    "opts": [
+      "Umuvuduko w’abanyamaguru",
+      "Ubugari bw’umuhanda",
+      "Umubare w’abanyamaguru",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 13,
+    "q": "Ku byerekeye kwerekana ibinyabiziga n’ukumurika kwabyo ndetse no kwerekana ihindura ry’ibyerekezo byabyo. Birabujijwe gukora andi matara cyangwa utugarurarumuri uretse ibitegetswe ariko ntibireba amatara akurikira:",
+    "opts": [
+      "Amatara ndanga",
+      "Amatara ari imbere mu modoka",
+      "Amatara ndangaburambarare",
+      "Ibisubizo byose nibyo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 14,
+    "q": "Iyo nta mategeko awugabanya by’umwihariko umuvuduko ntarengwa w’amapikipiki mu isaha ni:",
+    "opts": [
+      "Km25",
+      "Km70",
+      "Km40",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 15,
+    "q": "Uburyo bukoreshwa kugirango ikinyabiziga kigende gahoro igihe feri idakora neza babwita:",
+    "opts": [
+      "Feri y’urugendo",
+      "Feri yo guhagarara umwanya munini",
+      "Feri yo gutabara",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 16,
+    "q": "Nibura ikinyabiziga gitegetswe kugira uduhanagurakirahure tungahe:",
+    "opts": [
+      "2",
+      "3",
+      "1",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 17,
+    "q": "Amatara maremare y’ikinyabiziga agomba kuzimwa mu bihe bikurikira:",
+    "opts": [
+      "Iyo umuhanda umurikiye umuyobozi abasha kureba muri metero 20",
+      "Iyo ikinyabiziga kigiye kubisikana n’ibindi",
+      "Iyo ari mu nsisiro",
+      "Ibisubizo byose ni ukuri"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 18,
+    "q": "Ikinyabiziga ntigishobora kugira amatara arenga abiri y’ubwoko bumwe keretse kubyerekeye amatara akurikira:",
+    "opts": [
+      "Itara ndangamubyimba",
+      "Itara ryerekana icyerekezo",
+      "Itara ndangaburumbarare",
+      "Ibisubizo byose ni ukuri"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 19,
+    "q": "Ubugari bwa romoruki ikuruwe n’igare cyangwa velomoteri ntiburenza ibipimo bikurikira:",
+    "opts": [
+      "cm25",
+      "cm125",
+      "cm45",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 20,
+    "q": "Ibinyabiziga bikoreshwa nka tagisi, bitegerereza abantu mu nzira nyabagendwa, bishobora gushyirwaho itara ryerekana ko ikinyabiziga kitakodeshejwe. Iryo tara rishyirwaho ku buryo bukurikira:",
+    "opts": [
+      "Ni itara ry’icyatsi rishyirwa imbere ku kinyabiziga",
+      "Ni itara ry’icyatsi rishyirwa ibumoso",
+      "Ni itara ry’umuhondo rishyirwa inyuma",
+      "A na C ni ibisubizo by’ukuri"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 21,
+    "q": "Za otobisi zagenewe gutwara abanyeshuri zishobora gushyirwaho amatara abiri asa n’icunga rihishije amyasa kugirango yerekane ko zihagaze no kwerekana ko bagomba kwitonda, ayo matara ashyirwaho ku buryo bukurikira :",
+    "opts": [
+      "Amatara abiri ashyirwa inyuma",
+      "Amatara abiri ashyirwa imbere",
+      "Rimwe rishyirwa imbere irindi inyuma",
+      "b na c ni ibisubizo by’ukuri"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 22,
+    "q": "Itara ryo guhagarara ry’ibara ritukura rigomba kugaragara igihe ijuru rikeye nibura mu ntera ikurikira:",
+    "opts": [
+      "Metero 100 ku manywa na metero 20 mu ijoro",
+      "Metero 150 ku manywa na metero50 mu ijoro",
+      "Metero 200 ku manywa na metero100 mu ijoro",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 23,
+    "q": "Iyo umuvuduko w’ibinyabiziga bidapakiye ushobora kurenga km50 mu isaha ahategamye, bigomba kuba bifite ibikoresho by’ihoni byumvikanira mu ntera:",
+    "opts": [
+      "Metero 100",
+      "Metero 200",
+      "Metero 50",
+      "Metero 150"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 24,
+    "q": "Birabujijwe kugenza ibinyabiziga bigendeshwa na moteri naza romoruki zikururwa nabyo, iyo ibiziga byambaye inziga zidahagwa cyangwa inziga zikururuka zifite umubyimba uri hasi ya cm 4. Ariko ibyo ntibikurikizwa kubinyabiziga bikurikira:",
+    "opts": [
+      "Ku binyabiziga by’ingabo bijya ahatarenga km25",
+      "Ibinyabiziga bihinga",
+      "Ibinyabiziga bya police",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 25,
+    "q": "Igice cy'inzira nyabagendwa kigarukira ku mirongo ibiri yera icagaguye ibangikanye kandi gifite ubugari budahagije kugira ngo imodoka zitambuke neza, kiba ari:",
+    "opts": [
+      "Ahanyurwa n’amagare na velomoteri",
+      "Ahanyurwa n’ingorofani",
+      "Ahanyurwa n’ibinyamitende",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 26,
+    "q": "Ubugari bwa romoruki ntiburenza ubugari bw’ikinyabiziga kiyikurura iyo ikuruwe n’ibinyabiziga bikurikira: ruhande rwayo",
+    "opts": [
+      "Igare",
+      "Velomoteri",
+      "Ipikipiki ifite akanyabiziga kometse ku",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 27,
+    "q": "Iyo hatarimo indi myanya birabujijwe gutwara ku ntebe y’imbere y’imodoka abana badafite imyaka:",
+    "opts": [
+      "Imyaka 10",
+      "Imyaka 12",
+      "Imyaka 7",
+      "Ntagisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 28,
+    "q": "Icyapa kivuga gutambuka mbere y’ibinyabiziga biturutse imbere gifite amabara akurikira:",
+    "opts": [
+      "Ubuso ni umweru",
+      "Ikirango ni umutuku n’umukara",
+      "Ikirango ni umweru n’umukara",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 29,
+    "q": "Ni ryari itegeko rigenga gutambuka mbere kw’iburyo rikurikizwa mu masangano:",
+    "opts": [
+      "Iyo nta cyapa cyo gutambuka mbere gihari",
+      "Iyo ikimenyetso kimurika cyagenewe ibinyabiziga kidakora",
+      "A na B ni ibisubizo by’ukuri"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 30,
+    "q": "Ibimenyetso bimurika byerekana uburyo bwo kugendera mu muhanda kw'ibinyabiziga bishyirwa iburyo bw'umuhanda. Ariko bishobora no gushyirwa ibumoso cyangwa hejuru y’umuhanda:",
+    "opts": [
+      "Hakurikijwe icyerekezo abagenzi bireba baganamo",
+      "Hakurikijwe icyo ibyo bimenyetso bigamije kwerekana",
+      "Kugirango birusheho kugaragara neza",
+      "Ibisubizo byose ni ukuri"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 31,
+    "q": "Iyo itara ry’umuhondo rimyatsa rikoreshejwe mu masangano y’amayira ahwanyije agaciro rishyirwa ahagana he:",
+    "opts": [
+      "Kuri buri nzira",
+      "Hagati y’amasangano",
+      "Iburyo bw’amasangano",
+      "a na b ni ibisubizo by’ ukuri"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 32,
+    "q": "Inkombe z’inzira nyabagendwa cyangwa z’umuhanda zishobora kugaragazwa n’ibikoresho ngarurarumuri. Ibyo bikoresho bigomba gushyirwaho ku buryo abagenzi babibona :",
+    "opts": [
+      "Babona gusa ibumoso bwabo iby’ibara ritukura",
+      "Iburyo babona iby’ibara risa n’icunga rihishije gusa",
+      "Babona iby’ibara ry’umuhondo ibumoso",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 33,
+    "q": "Ibinyabiziga bikurikira bigomba gukorerwa isuzumwa rimwe mu mezi 6:",
+    "opts": [
+      "Ibinyabiziga bitwara abagenzi muri rusange",
+      "Ibinyabiziga bigenewe gutwara ibintu birengeje toni 3.5",
+      "Ibinyabiziga bigenewe kwigisha gutwara",
+      "Ibisubizo byose ni ukuri"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 34,
+    "q": "Iyo kuyobya umuhanda ari ngombwa bigaragazwa kuva aho uhera no kuburebure bwawo n’icyapa gifite ubuso bw’amabara akurikira:",
+    "opts": [
+      "Ubururu",
+      "Umweru",
+      "Umutuku",
+      "Nta gisubizo cy’ukuri"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 35,
+    "q": "Ku mihanda ibyapa bikurikira bigomba kugaragazwa ku buryo bumwe:",
+    "opts": [
+      "Ibyapa biyobora n’ibitegeka",
+      "Ibyapa biburira n’ibitegeka",
+      "Ibyapa bibuza n’ibitegeka",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 36,
+    "q": "Ni iyihe feri ituma imodoka igenda buhoro kandi igahagarara ku buryo bwizewe bubangutse kandi nyabwo, uko imodoka yaba yikoreye kose yaba igeze ahacuramye cyangwa ahaterera:",
+    "opts": [
+      "Feri y’urugendo",
+      "Feri yo gutabara",
+      "Feri yo guhagarara umwanya munini",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 37,
+    "q": "Ibizirikisho by’iminyururu cyangwa by’insinga kimwe n’ibindi by’ingoboka bikoreshwa gusa igihe nta kundi umuntu yabigenza kandi nta kindi bigiriwe uretse gusa kugirango ikinyabiziga kigere aho kigomba gukorerwa kandi nturenze na rimwe km 20 mu isaha, ibyo bizirikisho bigaragazwa ku buryo bukurikira:",
+    "opts": [
+      "Agatambaro gatukura kuri cm 50 z’umuhanda",
+      "Ikimenyetso cy’itara risa n’icunga rihishije",
+      "Icyapa cyera cya mpande enye zingana gifite cm 20 kuri buri ruhande",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 38,
+    "q": "Uretse mu mujyi, ku yindi mihanda yajyenwe na minisitiri ushinzwe gutwara abantu n’ibintu, uburemere ntarengwa ku binyabiziga bifite imitambiko itatu cyangwa irenga hatarimo makuzungu ni :",
+    "opts": [
+      "Toni 10",
+      "Toni 12",
+      "Toni 16",
+      "Toni 24"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 39,
+    "q": "Ubugari bw’imizigo yikorewe n’ibinyamitende itatu n’ubwiyikorewe n’ibinyamitende 4 bifite cyangwa bidafite moteri kimwe n’ubw’iyikorewe na romuruki zikuruwe n’ibyo binyabiziga ntibushobora kurenga ibipimo bikurikira:",
+    "opts": [
+      "cm 30 ku bugari bw’icyo kinyabiziga kidapakiye",
+      "Ubugari ntarengwa budakuka ni metero 2 na sentimetero 50",
+      "A na B ni ibisubizo by’ukuri",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 40,
+    "q": "Kunyura ku binyabiziga bindi, uretse icy’ibiziga bibiri, bibujijwe aha hakurikira:",
+    "opts": [
+      "Hafi y’iteme iyo hari umuhanda ufunganye",
+      "Hafi y’aho abanyamaguru banyura",
+      "Hafi y’ibice by’umuhanda bimeze nabi",
+      "Ibi bisubizo byose ni ukuri"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 41,
+    "q": "Iyo nta mategeko awugabanya by’umwihariko, umuvuduko ntarengwa ku modoka zitwara abagenzi mu buryo bwa rusange ni:",
+    "opts": [
+      "Km 60 mu isaha",
+      "Km 40 mu isaha",
+      "Km 25 mu isaha",
+      "Km20 mu isaha"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 42,
+    "q": "Iyo nta mategeko awugabanya by’umwihariko, umuvuduko ntarengwa ku modoka zikoreshwa nk’amavatiri y’ifasi cyangwa amatagisi zifite uburemere bwemewe butarenga kilogarama 3500 ni:",
+    "opts": [
+      "Km 60 mu isaha",
+      "Km 40 mu isaha",
+      "Km 75 mu isaha",
+      "Km20 mu isaha"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 43,
+    "q": "Ikinyabiziga kibujijwe guhagarara akanya kanini aha hakurikira :",
+    "opts": [
+      "Imbere y’ahantu hinjirwa hakasohokerwa n’abantu benshi",
+      "Mu muhanda aho ugabanyijemo ibisate bigaragazwa n’imirongo idacagaguye",
+      "A na B ni ibisubizo by’ukuri",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 44,
+    "q": "Iyo bwije kugeza bukeye cyangwa bitewe n’uko ibihe bimeze nk’igihe cy’ibihu cyangwa cy’imvura bitagishoboka kubona neza muri m 200, udutsiko twose tw’abanyamaguru nk’imperekerane cyangwa udutsiko tw’abanyeshuri bari ku murongo bayobowe n’umwarimu, iyo bagenda mu muhanda ku isonga hakaba hari abantu barenze umwe bagomba kugaragazwa kuburyo bukurikira :",
+    "opts": [
+      "Imbere ni itara ry’umuhondo ritwariwe ibumoso",
+      "Inyuma ni itara ryera ritwariwe ibumoso n’umuntu uri ku murongo w’inyuma hafi y’umurongo ugabanya umuhanda mo kabiri",
+      "A na B ni ibisubizo by’ukuri",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 45,
+    "q": "Utuyira turi ku mpande z’umuhanda n’ inkengero zigiye hejuru biharirwa abanyamaguru mu bihe bikurikira:",
+    "opts": [
+      "Iyo hari amategeko yihariye yerekanwa n’ibimenyetso",
+      "Iyo badatatanye kandi bayobowe n’umwarimu",
+      "Iyo hatari amategeko yihariye yerekanwa n’ibimenyetso",
+      "Ibisubizo byose ni ukuri"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 46,
+    "q": "Imburira zimurika zemerewe gukoreshwa kugirango bamenyeshe umuyobozi ko bagiye kumunyuraho aha hakurikira:",
+    "opts": [
+      "Mu nsisiro gusa",
+      "Ahegereye inyamaswa zikurura",
+      "Hafi y’amatungo",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 47,
+    "q": "Uburemere ntarengwa bwemewe ntibushobora kurenga ½ cy’uburemere bw’ikinyabiziga gikurura nubw’umuyobozi kuri romoruki zikurikira :",
+    "opts": [
+      "Romoruki ifite feri y’urugendo",
+      "Romoruki idafite feri y’urugendo",
+      "Romoruki itarenza kg 750",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 48,
+    "q": "Ibinyabiziga bifite ubugari bufite ibipimo bikurikira bigomba kugira amatara ndangaburumbarare :",
+    "opts": [
+      "Metero 2 na cm 10",
+      "Metero 2 na cm 50",
+      "Metero 3",
+      "Metero 2"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 49,
+    "q": "Nta tara na rimwe cyangwa akagarurarumuri bishobora kuba bifunze ku buryo igice cyabyo cyo hasi cyane kimurika kitaba kiri hasi y’ibipimo bikurikira kuva ku butaka igihe ikinyabiziga kidapakiye :",
+    "opts": [
+      "Cm 30",
+      "Cm 40",
+      "Cm 50",
+      "Metero 1 na cm 55"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 50,
+    "q": "Iyo ikinyabiziga gifite amatara abiri cyangwa menshi y’ubwoko bumwe ayo matara agomba kugira ibara rimwe n’ingufu zingana kandi akagomba gushyirwaho ku buryo buteganye uhereye ku murongo ugabanya ikinyabizigamo kabiri mu burebure bwacyo. Ariko ibi ntibikurikizwa ku matara akurikira:",
+    "opts": [
+      "itara ndangamubyimba",
+      "itara ndangaburumbarare",
+      "itara ribonesha icyapa kiranga numero y’ikinyabiziga inyuma",
+      "A na B byose nibyo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 51,
+    "q": "Ahari hejuru cyane y’ubuso bumurika h’amatara ndangambere na ndanganyuma ntihashobora kuba aharenze ibipimo bikurikira hejuru y’ubutaka iyo ikinyabiziga kidapakiye:",
+    "opts": [
+      "m1 na cm 50",
+      "m1 na cm 75",
+      "m 1 na cm 90",
+      "m2 na cm 10"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 52,
+    "q": "Ni ryari ikinyabiziga gishobora kugenda mu muhanda moteri itaka cyangwa vitesi idakora:",
+    "opts": [
+      "igihe kigenda ahamanuka",
+      "igihe gikuruwe n’ikindi kinyabiziga",
+      "igihe gifite feri y’urugendo",
+      "ibisubizo byose ni byo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 53,
+    "q": "Umurongo mugari wera udacagaguye ushobora gucibwa ku muhanda kugirango ugaragaze ibi bikurikira:",
+    "opts": [
+      "inkombe mpimbano z’umuhanda",
+      "ahahagararwa umwanya muto n’umunini",
+      "ahanyura abayobozi b’amagare",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 54,
+    "q": "Buri modoka cyangwa buri romoruki ikuruwe n’iyo modoka bishobora kugira itara risa n’icyatsi kibisi bituma umuyobozi yerekana ko yabonye ikimenyetso cy’uwitegura kumunyuraho. Iryo tara rigomba gushyirwa aha hakurikira:",
+    "opts": [
+      "hafi y’inguni y’ibumoso bw’ikinyabiziga",
+      "inyuma hafi y’impera y’iburyo bw’ikinyabiziga",
+      "inyuma ahegereye inguni y’iburyo",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 55,
+    "q": "Ibinyabiziga bikurikira bigomba kugira icyerekana umuvuduko kiri aho umuyobozi areba neza kandi kigahora kitabwaho kugirango kigume gukora neza:",
+    "opts": [
+      "ibinyabiziga bifite umuvuduko nibura wa km 60 mu isaha",
+      "ibinyabiziga bishobora kurenza km 40 mu isaha",
+      "ibinyabiziga bishobora kurenza km 30 mu isaha",
+      "ibinyabiziga bishobora kurenza km 25 mu isaha"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 56,
+    "q": "Ubugari bw’imizigo yikorewe n’ipikipiki idafite akanyabiziga ko kuruhande kimwe n’ubwa romoruki ikuruwe na bene icyo kinyabiziga ntibushobora kurenza ibipimo bikurikira:",
+    "opts": [
+      "m 1.25",
+      "cm 30",
+      "cm 75",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 57,
+    "q": "Ibinyabiziga bikurikira bigomba kugira itara ry’ubururu rimyatsa riboneka mu mpande zose:",
+    "opts": [
+      "ibinyabiziga bifite ubugari burenga m 2 na cm 10",
+      "ibinyabiziga bya police y’igihugu",
+      "ibinyabiziga ndakumirwa",
+      "ibisubizo byose ni ukuri"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 58,
+    "q": "Ibinyabiziga bihinga n’ibindi bikoresho byihariye bikoreshwa n’ibigo bipatana imirimo, iyo bigenda mu nzira nyabagendwa igihe cya nijoro cyangwa bitewe n’uko ibihe bimeze bitagishoboka kubona neza muri m 200 bishobora kugaragazwa inyuma n’amatara 2 atukura, bipfa kuba bitarenza ibipimo bikurikira:",
+    "opts": [
+      "kutarenza umuvuduko wa km20 mu isaha",
+      "uburebure bwabyo habariwemo ibyo bitwaye bukaba butarengeje m6",
+      "uburebure ntarengwa ntiburenga m8",
+      "A na B nibyo bisubizo by’ukuri"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 59,
+    "q": "Iyo romoruki iziritse ku kinyamitende, velomoteri n’amapikipiki bidafite akanyabiziga ko kuruhande uretse ikinyamitende na velomoteri bidafite umuyobozi, iyo uburumbarare bwayo cyangwa bw’ibyo yikoreye bituma itara ry’ikinyabiziga gikurura ritagaragara igihe bitagishoboka kubona neza muri m 200 bigomba kugaragazwa ku buryo bukurikira:",
+    "opts": [
+      "itara ryera cyangwa ry’umuhondo cyangwa risa n’icunga rihishije riri kuri rumoruki inyuma",
+      "itara ry’icyatsi cyangwa ry’umuhondo cyangwa risa n’icunga rihishije riri kuri rumoruki inyuma",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 60,
+    "q": "Ku kinyabiziga cyangwa ibinyabiziga bikururana igice kirenga ku biziga ntikigomba kurenga ibipimo bikurikira:",
+    "opts": [
+      "inyuma ni m 3 na cm 50",
+      "imbere ni m 1 na cm 70",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 61,
+    "q": "Iyo amatara y’ikinyabiziga agomba gucanwa kandi igihe imizigo isumba impera y’ikinyabiziga ho metero irenga igice gihera cy’imizigo kigaragazwa ku buryo bukurikira:",
+    "opts": [
+      "itara ritukura cyangwa akagarurarumuri ku mutuku ku manywa",
+      "agatambaro gatukura gafite nibura cm 50 z’uruhande mu ijoro",
+      "itara ry’umuhondo cyangwa akagarurarumuri k’umuhondo",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 62,
+    "q": "Iyo imizigo igizwe n’ibinyampeke, ikawa, ipamba idatonoye, ibishara, ibyatsi, ibishami cyangwa ubwatsi bw’amatungo bidahambiriye uretse amapaki afunze, ubugari bwayo bushobora kugera ku bipimo bikurikira:",
+    "opts": [
+      "m 2.50",
+      "m 2.75",
+      "m 3",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 63,
+    "q": "Buri modoka cyangwa buri romoruki ikuruwe n’iyo modoka bishobora kugira itara rituma umuyobozi yerekana ko yabonye ikimenyetso cy’uwitegura kumunyuraho. Iryo tara rifite amabara akurikira:",
+    "opts": [
+      "umuhondo",
+      "icyatsi kibisi",
+      "umweru",
+      "umutuku"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 64,
+    "q": "Ikinyabiziga cyangwa ibinyabiziga bikururana bifite imitambiko ibiri ikurikiranye mu bugari bwayo ni ukuvuga imitambiko yihindukiza kucyo ifungiyeho, uburebure bwabyo ntibugomba kurenza ibipimo bikurikira:",
+    "opts": [
+      "m11",
+      "m10",
+      "m7",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 65,
+    "q": "Bumwe muri ubu bwoko bwa feri ituma imodoka iguma aho iri uko yaba yikoreye kose ku muzamuko cyangwa ku gacuri bya 16%, imyanya ya feri igomba gufata igakomeza kwegera kuburyo bw’ibyuma niyo umuyobozi yaba atarimo:",
+    "opts": [
+      "feri yo guhagarara umwanya munini",
+      "feri y’urugendo",
+      "feri yo gutabara",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 66,
+    "q": "Utugarurarumuri turi mu mbavu z’ikinyabiziga tugomba kugira ibara rikurikira:",
+    "opts": [
+      "umweru",
+      "umuhondo",
+      "umutuku",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 67,
+    "q": "Romoruki zifite ubugari ntarengwa bwa cm 80 zishobora gushyirwaho akagarurarumuri kamwe gusa iyo zikuruwe n’ibinyabiziga bikurikira:",
+    "opts": [
+      "velomoteri",
+      "ipikipiki idafite akanyabiziga ku ruhande",
+      "amavatiri y’ifasi",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 68,
+    "q": "Amatara maremare y’ibara ryera cyangwa ry’umuhondo agomba, nijoro igihe ijuru rikeye, kumurika mu muhanda mu ntera ya m 100 nibura imbere y’ikinyabiziga, ariko ku binyabiziga bifite moteri itarengeje za sentimetero kibe 125 iyo ntera igira ibipimo bikurikira:",
+    "opts": [
+      "m200",
+      "m100",
+      "m85",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 69,
+    "q": "Iyo banyuze iruhande rw’inkomyi abanyamaguru bagomba gukikira banyuze mu muhanda, abayobozi bagomba gusiga umwanya ufite ubugari bwa m 1 nibura hagati yabo nayo. Iyo ibyo bidashobora kubahirizwa kandi umunyamaguru akaba anyura hafi yiyo nkomyi, umuyobozi agomba kuyikikira afite umuvuduko utarengeje ibipimo bikurikira:",
+    "opts": [
+      "km 10 mu isaha",
+      "km 20 mu isaha",
+      "km 30 mu isaha",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 70,
+    "q": "Guhagarara akanya gato no guhagarara akanya kanini bibujijwe cyane cyane aha hakurikira:",
+    "opts": [
+      "ku mihanda y’icyerekezo kimwe hose",
+      "mu ruhande ruteganye n’urwo ikindi kinyabiziga gihagazemo akanya gato cyangwa kanini",
+      "ku mihanda ibisikanirwamo, iyo ubugari bw’umwanya w’ibinyabiziga ugomba gutuma bibisikana butagifite m12",
+      "ibisubizo byose nibyo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 71,
+    "q": "Amatara ndangambere n’aya ndanganyuma y’imodoka zitarengeje m 6 z’uburebure na m 2 z’ubugari habariwemo imitwaro kdi nta kinyabiziga kindi kiziritseho ashobora gusimburwa n’amatara akurikira, iyo ibyo binyabiziga bihagaze umwanya muto cyangwa munini mu nsisiro bibangikanye ku ruhande rw’umuhanda:",
+    "opts": [
+      "amatara magufi",
+      "amatara ndangaburumbarare",
+      "amatara yo guhagarara umwanya munini",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 72,
+    "q": "Iyo kuva bwije kugeza bukeye cyangwa bitewe nuko ibihe bimeze nk’igihe cy’ibihu cyangwa cy’imvura bitagishoboka kubona neza muri m 200, imirongo y’ingabo z’igihugu zigendera kuri gahunda n’utundi dutsiko twose tw’abanyamaguru nk’imperekerane cyangwa udutsiko tw’abanyeshuri bari ku murongo bayobowe na mwarimu, iyo bagenda mu muhanda ku isonga hakaba hari abantu barenze umwe, bagaragzwa ku buryo bukurikira: umuhanda mo kabiri mo kabiri",
+    "opts": [
+      "imbere ni itara ryera ritwariwe ku ruhande rw’ibumoso n’umuntu uri ku murongo w’imbere hafi y’umurongo ugabanya",
+      "inyuma ni itara umuhondo ritwariwe ku ruhande rw’ibumoso n’umuntu uri ku murongo w’inyuma hafi y’umurongo ugabanya umuhanda",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 73,
+    "q": "Imizigo yikorewe n’amagare, velomoteri, amapikipiki, ibinyamitende by’ibiziga bitatu nibyo ibiziga bine bifite cyangwa bidafite moteri inyuma ntishobora kurenza ibipimo bikurikira:",
+    "opts": [
+      "cm 20",
+      "cm 30",
+      "cm 50",
+      "cm 60"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 74,
+    "q": "Itara ndanganyuma rigomba gushyirwa aha hakurikira:",
+    "opts": [
+      "ahagereye inguni y’ibumoso y’ikinyabiziga",
+      "ahagereye inguni y’iburyo bw’ikinyabiziga",
+      "inyuma kandi y’impera y’ibumoso bw’ikinyabiziga",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 75,
+    "q": "Nta tara na rimwe cyangwa utugarurarumuri bishobora kuba bifunze kuburyo igice cyabyo cyo hasi cyane kimurika kitaba kiri hasi ya cm 40 kuva ku butaka igihe ikinyabiziga kidapakiye ariko ibyo ntibikurikizwa ku matara akurikira:",
+    "opts": [
+      "amatara kamenabihu",
+      "amatara yo gusubira inyuma",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 76,
+    "q": "Iyo tumuritswe n’amatara y’urugendo y’i kinyabiziga utugarurarumuri tugomba n’ijoro, igihe ijuru rikeye kubonwa n’umuyobozi w’ikinyabiziga kiri mu ntera ikurikira:",
+    "opts": [
+      "metero 100",
+      "metero 150",
+      "metero 200",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 77,
+    "q": "Ibinyabiziga bigendeshwa na moteri, hatarimo velomoteri n’ibinyabiziga bidapakiye umuvuduko wabyo udashobora kurenga km 50 mu isaha ahateganye bigomba kuba bifite ibikoresho by’ihoni byumvikanira mu ntera ikurikira:",
+    "opts": [
+      "metero 200",
+      "metero 150",
+      "metero 100",
+      "metero 50"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 78,
+    "q": "Ahatari mu nsisiro ibyapa biburira n’ibyapa byo gutambuka mbere bigomba gushyirwa mu ntera ikurikira y’ahantu habyerekana:",
+    "opts": [
+      "metero 150 kugeza kuri 200",
+      "metero 100 kugeza kuri 150",
+      "metero 50 kugeza kuri 100",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 79,
+    "q": "Inkombe z’inzira nyabagendwa cyangwa z’umuhanda zishobora kugaragazwa n’ibikoresho ngarurarumuri. Ibyo bikoresho bigomba gushyirwaho ku buryo abagenzi babibona ku buryo bukurikira:",
+    "opts": [
+      "babona iburyo bwabo ibyibara ritukura cyangwa ibisa n’icunga rihishije",
+      "ibumoso babona iby’ibara ryera",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 80,
+    "q": "Ahatari mu nsisiro, umuyobozi wese ugenza ikinyabiziga kimwe cyangwa ibinyabiziga bikomatanye bifite uburemere ntarengwa bwemewe burenga ibiro 3500 cyangwa bifite uburebure bwite burenga metero 10 agomba, keretse iyo anyuze cyangwa agiye kunyura ku bindi binyabiziga, gusiga hagati y’ikinyabiziga cye n’iki muri imbere umwanya uhagije kugirango ibinyabiziga bimuhiseho bishobore kuhigobeka bidateje impanuka igihe bibaye ngombwa ariko ibyo ntibikurikizwa mu bihe bikurikira:",
+    "opts": [
+      "mu gihe ibigendera mu muhanda ari byinshi kimwe no mu duce tw'inzira nyabagendwa aho kunyuranaho bibujijwe",
+      "igihe ibigendera mu muhanda ari byinshi",
+      "mu duce tw’inzira nyabagendwa aho kunyuranaho bibujijwe",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 81,
+    "q": "Ibiziga by’ibinyabiziga bigendeshwa na moteri n’ibya velomoteri kimwe n’ibya romoruki zabyo bigomba kuba byambaye inziga zihagwa zifite amano n’ubujyakuzimu butari munsi ya milimetero imwe ku migongo yabyo yose nubudodo bwabyo ntibugire ahantu na hamwe bugaragara kandi ntibugire aho byacitse bikomeye mu mpande zabyo ariko ibyo ntibikurikizwa ku binyabiziga bikurikira:",
+    "opts": [
+      "ibinyabiziga bidapakiye kandi bitajya birenza umuvuduko wa km 25 mu isaha ahateganye",
+      "ibinyabiziga bya police bijya ahatarenga km 25 uvuye aho biba",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 82,
+    "q": "Amatara ndangacyerekezo agomba kuba agizwe n’ibintu bifashe ku rumuri rumyasa, biringaniye ku buryo bigira umubare utari igiharwe ku mpande z’imbere n’inyuma z’ikinyabiziga ayo matara aba afite amabara akurikira:",
+    "opts": [
+      "amatara y’imbere aba yera cyangwa ari umuhondo",
+      "ayinyuma aba atukura cyangwa asa n’icunga rihishije",
+      "A na B ni ibisubizo by’ukuri",
+      "ayinyuma aba asa n’icunga rihishije"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 83,
+    "q": "Amahoni y’ibinyabiziga bigendeshwa na moteri agomba kohereza ijwi ry’injyana imwe rikomeza kandi ridacengera amatwi ariko ibinyabiziga bikurikira bishobora kugira ihoni ridasanzwe ridahuye n’ibivuzwe haruguru:",
+    "opts": [
+      "ibinyabiziga ndakumirwa",
+      "ibinyabiziga bikora ku mihanda",
+      "ibinyabiziga bifite ubugari burenze m 2.10",
+      "A na B ni ibisubizo by’ukuri"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 84,
+    "q": "Icyapa kibuza kunyura kubindi binyabiziga byose uretse ibinyamitende ibiri n’amapikipiki adafite akanyabiziga ku ruhande gifite ibimenyetso by’amabara akurikira:",
+    "opts": [
+      "umweru n’umukara",
+      "umutuku n’umukara",
+      "ubururu",
+      "A na B ni ibisubizo by’ukuri"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 85,
+    "q": "Icyapa kivuga ko hatanyurwa mu byerekezo byombi kirangwa n’ubuso bw’ibara rikurikira:",
+    "opts": [
+      "umukara",
+      "umweru",
+      "ubururu",
+      "umutuku"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 86,
+    "q": "Ibinyabiziga bikurikira bigomba kugira ibikoresho by’ihoni byumvikanira mu ntera ya m 20:",
+    "opts": [
+      "amapikipiki",
+      "velomoteri",
+      "ibinyabiziga bigendeshwa na moteri bidapakiye",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 87,
+    "q": "Imirongo y’ingabo z’igihugu zigendera kuri gahunda n’utundi dutsiko twose tw’abanyamaguru nk’imperekerane cyangwa udutsiko tw’abanyeshuri iyo bitagishoboka kubona neza muri m200, bagaragazwa ni itara ryera imbere naho inyuma ni itara ry’umutuku ariko iyo uburebure bwiyo mirongo cyangwa bw’utwo dutsiko burenga m6 impande zatwo cyangwa zayo zigaragazwa ku buryo bukurikira:",
+    "opts": [
+      "itara rimwe cyangwa menshi yera",
+      "amatara menshi y’umuhondo",
+      "amatara menshi asa n’icunga rihishije",
+      "ibisubizo byose nibyo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 88,
+    "q": "Amatara ndangambere na ndanganyuma y’imodoka zitarengeje m 6 z’uburebure na m 2 z’ubugari habariwemo imitwaro kandi nta kindi kinyabiziga kiziritseho ashobora gusimburwa n’amatara yo guhagarara umwanya munini iyo ibyo binyabiziga bihagaze umwanya muto cyangwa munini mu nsisiro bibangikanye ku ruhande rw’umuhanda. Ayo matara arangwa n’amabara akurikira:",
+    "opts": [
+      "umweru cyangwa umuhondo imbere",
+      "umutuku cyangwa umuhondo inyuma",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 89,
+    "q": "Amatara ndangaburumbarare agomba kubonwa nijoro igihe ijuru rikeye n’umuyobozi w’ikinyabiziga kiri mu ntera ya :",
+    "opts": [
+      "m 50 nibura",
+      "m 100",
+      "m 150",
+      "m 200 nibura"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 90,
+    "q": "Uretse ku byerekeye imihanda iromboreje y’ibisate byinshi n’imihanda yimodoka igice cy’umuhanda kiri hakurya y’umurongo mugari wera ucibwa ku muhanda ngo ugaragaze inkombe mpimbano zawo kigenewe ibi bikurikira:",
+    "opts": [
+      "guhagararwamo umwanya muto gusa",
+      "guhagararwamo umwanya munini gusa",
+      "guhagararwamo umwanya muto n’umunini",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 91,
+    "q": "Ibimenyetso by’agateganyo bigizwe n’imitemeri y’ibara risa n’icunga rihishije bishobora gusimbura ibi bikurikira:",
+    "opts": [
+      "imirongo yera irombereje idacagaguye gusa",
+      "imirongo yera irombereje idacagaguye n’icagaguye",
+      "imirongo icagaguye n’idacagaguye ibangikanye",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 92,
+    "q": "Iyo bitagishoboka kubona muri m 200 imodoka zikuruwe n’inyamaswa, ingorofani, inyamaswa zitwaye imizigo cyangwa zigenderwamo kimwe n’amatungo bigomba kurangwa na :",
+    "opts": [
+      "imbere ni itara ryera",
+      "imbere ni itara ry’umuhondo cyangwa risa n’icunga rihishije",
+      "inyuma ni itara rimwe ritukura",
+      "ibisubizo byose ni ukuri"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 93,
+    "q": "Uretse igihe hari amategeko yihariye akurikizwa muri ako karere ikinyabiziga cyose gihagaze umwanya muto cyangwa munini, iyo gihagaze mu mwanya wo kuruhande wagenewe abanyamaguru, kugirango bashobore kugenda batagombye kunyura mu muhanda, umuyobozi agombye kubasigira akayira gafite byibura ibipimo bikurikira by’ubugari:",
+    "opts": [
+      "m 1",
+      "m 2",
+      "m 0.5",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 94,
+    "q": "Icyapa cyerekana ahantu hagenewe guhagararwamo n’imodoka nini zagenewe gutwara abantu cyirangwa n’ubuso bw’amabara akurikira:",
+    "opts": [
+      "ubururu",
+      "umweru",
+      "umutuku",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 95,
+    "q": "Icyapa cyerekana ko inzira giteyeho mu ntangiriro idakomeza kigaragazwa n’ikirango (ikimenyetso) cy’amabara akurikira:",
+    "opts": [
+      "umukara n’umutuku",
+      "umukara n’umweru",
+      "umweru n’umutuku",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 96,
+    "q": "Buri modoka yagenewe gutwara abantu, ariko umubare wabo ntarengwa ukaba munsi ya 6 umuyobozi abariwemo igomba kugira imikandara yo kurinda ibyago igenewe aba bakurikira:",
+    "opts": [
+      "umuyobozi",
+      "umugenzi wicaye ku ntebe y’imbere",
+      "ishobora no kugira imikandara kuzindi ntebe z’inyuma",
+      "ibisubizo byose ni ukuri"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 97,
+    "q": "Usibye ibinyabiziga by'ingabo z'Igihugu, Ikinyabiziga kigendeshwa na moteri kiriho ibyuma ntamenwa cyangwa ikindi cyose gituma gikoreshwa mu gutera cyangwa mu kwitabara ntigishobora kugenda mu nzira nyabagendwa kidafite uruhushya rwihariye. Urwo ruhushya rutangwa naba bakurikira:",
+    "opts": [
+      "police y’igihugu",
+      "minisitiri ushinzwe gutwara abantu n’ibintu",
+      "minisitiri w’ingabo",
+      "ikigo cy’igihugu gishinzwe imisoro n’amahoro."
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 98,
+    "q": "Iyo umukumbi ugizwe n’amatungo maremare arenze ane cyangwa amatungo magufi arenze atandatu mu nzira nyabagendwa iyo hatakibona neza kuburyo umuyobozi abona muri m 200 ugomba kugaragazwa kuburyo bukurikira:",
+    "opts": [
+      "itara ry’urumuri rwera cyangwa rusa n’icunga rihishije imbere y’umukumbi",
+      "itara ry’urumuri rutukura cyangwaumuhondo ritwawe inyuma y’umukumbi",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 99,
+    "q": "Ibinyabiziga biherekeranyije mu butumwa ntibishobora gutonda uburebure burenga umurongo wa m 500. Iyi bibaye bityo ibinyabiziga biherekeranye mu butumwa bishobora kugabanwamo amatsinda atonze umurongo atarengeje m 50 z’uburebure kdi hagati yayo hakaba byibura m 50 ariko ibyo ntibikurikizwa kubinyabiziga bikurikira:",
+    "opts": [
+      "ibinyabiziga bya police biherekeranyije",
+      "ibinyabiziga by’abasirikare biherekeranyije mu nsisiro",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 100,
+    "q": "Iyo ikinyabiziga gikururwa n’inyamaswa nacyo gikuruye ikindi uburebure bw’ibikururwa bukaba burenga m 18 hatabariwemo icyo kinyabiziga cya mbere kiziritseho hagomba ibi bikurikira:",
+    "opts": [
+      "umuherekeza w’ikinyabiziga cya kabiri",
+      "abaherekeza babiri",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 101,
+    "q": "Ibinyabiziga bikurikira ntibitegetswe kugira ibimenyetso bibyerekana iyo byambukiranya umuhanda cyangwa bigenda ku ruhande rwawo:",
+    "opts": [
+      "ibinyabiziga bigendwamo n’abana",
+      "ibinyabiziga ggendwamo n’abamugaye",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 102,
+    "q": "Icyapa cy’inyongera kigaragaza ikibanza cy’ingando cyangwa cy’abantu benshi bagendera ku nyamaswa kirangwa n’amabara akurikira:",
+    "opts": [
+      "ubururu, umweru n’umukara",
+      "umukara umweru n’umuhondo",
+      "icyatsi kibisi, umuhondo n’ikirango cy’umukara",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 103,
+    "q": "Icyapa cyerekana ahantu amategeko y’ Umuhanda urombeje w’ibice byinshi atangirira gukurikizwa, kirangwa n’ibirango (ibimenyetso) by’amabara akurikira:",
+    "opts": [
+      "umweru n’umukara",
+      "umweru n’umutuku",
+      "umweru n’umuhondo",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 104,
+    "q": "Igihe ikorwa ry’imirimo ribangamiye cyane cyangwa buke uburyo bwo kugenda mu nzira nyabagendwa, ahakorerwa imirimo hagaragazwa ku buryo bukurikira:",
+    "opts": [
+      "icyapa cyera cya mpande enye, zingana zifite uruhande rwa metero 0.30",
+      "uruzitiro ruri ku mpera y’iburyo",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 105,
+    "q": "Iyo mu muhanda, imirimo yihariye ubugari butuma abayobozi bagomba kuva mu mwanya wabo usanzwe kugirango bakomeze urugendo, ahategetswe kunyurwa hagaragazwa n’ikimenyetso gishyirwa aho imirimo irangirira mu ruhande rugenderwamo. Icyo kimenyetso kirangwa n’amabara akurikira:",
+    "opts": [
+      "ubuso bw’ubururu ikirango cy’umweru",
+      "umuzenguruko w’umutuku, ubuso umweru n’ikirango cy’umukara",
+      "umuzenguruko w’umutuku, ubuso mu ibara ryera, ikirango mu ibara ry’umutuku n’umukara",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 106,
+    "q": "Icyapa cyerekana ko hari amabwiriza yihariye mu buryo bwo kugendera mu cyambu cyangwa ku kibuga cy’indege giteye ku buryo bukurikira:",
+    "opts": [
+      "ishusho mpandeshatu, ubuso mu ibara ryera, ikirango mu ibara ry’umukara",
+      "ishusho mpandenye, ubuso mu ibara ry’ubururu n’ikirango kiri mu ibara ryera",
+      "ishusho y’uruziga mu ibara ry’ubururu ni ikirango kiri mu ibara ryera",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 107,
+    "q": "Nijoro igihe ijuru rikeye, itara ribonesha icyapa kiranga numero y’ikinyabiziga rigomba gutuma izo numero zisomerwa nibura mu ntera ikurikira:",
+    "opts": [
+      "m150",
+      "m50",
+      "m20",
+      "m10"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 108,
+    "q": "Ibyapa byerekana icyago cyidahoraho kandi bigenewe kwerekana aho bagana cyangwa aho berekeza umuhanda nk’igihe cy’impanuka cyangwa hari imirimo ikorwa mu muhanda birangwa n’amabara akurikira:",
+    "opts": [
+      "umweru n’umukara",
+      "umweru n’umuhondo",
+      "ubuso bw’umweru gusa",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 109,
+    "q": "Birabujijwe kubangamira imigendere isanzwe y’ibindi binyabiziga kubera ibi bikurikira:",
+    "opts": [
+      "kugabanya umuvuduko kuburyo budasanzwe",
+      "gukacira feri bidatewe no kwirinda ibyago",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 110,
+    "q": "Iyo kuva bwije kugeza bukeye cyangwa bitewe n’uko ibihe bimeze bitagishoboka kubona neza muri m 200, mu nzira nyabagendwa, romoruki iziritse kuri velomoteri cyangwa ipikipiki idafite akanyabiziga ku ruhande, uretse velomoteri idafite umuyobozi, kandi uburumbarare bwayo, cyangwa bw’ibyo yikoreye bukaba butuma itara ry’ikinyabiziga biyikurura ritagaragara, iyo romoruki igaragazwa ku buryo bukurikira:",
+    "opts": [
+      "itara ryera riri kuri romoruki inyuma",
+      "itara ry’umuhondo riri kuri romoruki inyuma",
+      "itara risa n’icunga riri kuri romoruki inyuma",
+      "ibi bisubizo byose nibyo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 111,
+    "q": "Amatara maremare y’ikinyabiziga agomba kuzimwa mu bihe bikurikira: azimya vuba vuba amatara maremare",
+    "opts": [
+      "iyo umuhanda umurikiwe hose kandi umuyobozi ashobora kubona nibura mu ntera ingana na metero 200",
+      "iyo ikinyabiziga gikurikiye mu ntambwe zitagera muri m100 keretse iyo umuyobozi wacyo ashaka kunyura kucyo akurikiye acana",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 112,
+    "q": "Iyo akanyabiziga gasunikwa cyangwa ibyo gatwaye bidatuma umuyobozi abona neza imbere ye, uwo muyobozi agomba gukora ibi bikurikira:",
+    "opts": [
+      "gushaka umuherekeza",
+      "gukurura ikinyabiziga cye",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 113,
+    "q": "Uretse igihe hari amategeko yihariye akurikizwa muri ako karere cyangwa imitunganyirize bwite y’aho, ikinyabiziga cyose cyangwa inyamaswa ihagaze umwanya muto cyangwa munini igomba kuba iri aha hakurikira:",
+    "opts": [
+      "mu kaboko k’iburyo hakurikijwe aho yaganaga uretse igihe ari mu muhanda w’icyerekezo kimwe",
+      "ahegereye bishobotse akayira k’abanyamaguru iyo umuhanda ugafite ariko umwanya w’ibiziga n’akayira ntube urenga santimetero 50",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 114,
+    "q": "Iyo ikinyabiziga gihagaritswe n’ijoro ku buryo abayobozi bakigana badashobora kumenya ko kibabereye imbogamizi, kigomba kurangirwa kure n’ikimenyetso cyabigenewe kiri ahantu hagaragara kugirango kiburire hakiri kare abandi bayobozi baza bagisanga, ariko ntibireba ibinyabiziga bikurikira:",
+    "opts": [
+      "velomoteri",
+      "ipikipiki idafite akanyabiziga ku ruhande",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 115,
+    "q": "Abanyamaguru batatanye cyangwa bagize udutsiko tudafatanyije gahunda kdi batanayobowe n’umwarimu bategetswe kunyura mu tuyira turi ku mpande z’umuhanda no ku nkengero zigiye hejuru uretse ubutaka butsindagiye butandukanya imihanda ibiri bwo kunyurwamo gusa n’aba bakurikira:",
+    "opts": [
+      "abanyamaguru bashaka guhagarara akanya gato igihe bambukiranya umuhanda",
+      "abanyamaguru bagize udutsiko tw’abantu benshi",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 116,
+    "q": "Ibinyabiziga biherekeranyije mu butumwa ntibishobora gutonda uburebure burenga umurongo wa m 500, iyo bibaye bityo ibinyabiziga biherekeranyije mu butumwa bishobora kugabanwamo amatsinda atonze umurongo utarengeje ibipimo bikurikira:",
+    "opts": [
+      "utarengeje m50",
+      "utarengeje m100",
+      "utarengeje 150",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 117,
+    "q": "Ibyapa byereka inkomane y’inzira nyabagendwa n’inzira ya gariyamoshi bigomba iteka kumurikwa cyangwa kugarura urumuri ku buryo bigaragarira nibura mu ntera ikurikira igihe ijuru rikeye:",
+    "opts": [
+      "m200",
+      "m 250",
+      "m300",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 118,
+    "q": "Imbibi ziri ku mpera z’ubwihugiko bw’abanyamaguru kandi ziri mu muhanda kimwe n’imbibi n’ibindi bikoresho bigenewe gutuma bagenda mu muhanda nta muvundo zisigwa irangi ry’ibara rikurikira:",
+    "opts": [
+      "irangi ry’umuhondo ngarurarumuri",
+      "irangi ry’umweru ngarurarumuri",
+      "irangi risa n’icunga rihishije ngarurarumuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 119,
+    "q": "Kugirango ikinyabiziga kive ahantu hari urwondo cyangwa hanyerera bidasanzwe hashobora gukoreshwa uburyo bukurikira:",
+    "opts": [
+      "inziga zishobora gushyirwaho udushyundu",
+      "inziga zishobora gushyirwaho iminyururu irwanya ubunyerere",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 120,
+    "q": "Iyo imizigo igizwe n’ibinyampeke, ikawa, amakara, ubwatsi bw’amatungo bidahambiriye, ubugari bwayo bushobora kugera kuri m2 na cm75 ariko iyo iyo mizigo ijyanwa mu karere katarenga km25 uvuye aho yapakiriwe, usibye mu nsisiro, ubugari bwayo bushobora kugera ku bipimo bikurikira:",
+    "opts": [
+      "m4",
+      "m3 na cm50",
+      "m3",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 121,
+    "q": "Mu mujyi no ku mihanda y’igihugu igenwa na minisitiri ushinzwe gutwara abantu n’ibintu, ubwikorere ntarengwa ku ikamyo iyo ariyo yose ntibushobora kurenga ibipimo bikurikira:",
+    "opts": [
+      "toni 10",
+      "toni 16",
+      "toni 24",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 122,
+    "q": "Iyo bitewe n’imiterere y’ahantu intera itandukanya icyapa n’ahantu habi iri munsi ya m150 ku buryo bugaragara, iyo ntera yerekanishwa icyapa cy’inyongera giteye ku buryo bukurikira:",
+    "opts": [
+      "kare ifite ubuso bw’ibara ryera",
+      "urukiramende rufite ubuso bw’ibara ryera",
+      "mpandeshatu ifite umuzenguruko utukura",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 123,
+    "q": "Nijoro, amatara yo kubisikana y’ibara ryera cyangwa y’umuhondo agomba, igihe ijoro rikeye kumurika mu muhanda nibura mu ntera ikurikira:",
+    "opts": [
+      "m100",
+      "m50",
+      "m40",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 124,
+    "q": "Ikintu cyose cyatuma hahindurwa ibyanditse bireba nyirikarita cyangwa ibiranga ikinyabiziga kigomba kumenyeshwa ibiro by’umusoro haba mu magambo cyangwa mu ibaruwa ishinganye ibyo bikorwa mu gihe kingana gute:",
+    "opts": [
+      "mu mezi 2",
+      "mu kwezi kumwe",
+      "mu minsi cumi n’itanu",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 125,
+    "q": "Kugirango berekane ahantu habi cyane, hakoreshwa ikimenyetso cy’itara ry’umuhondo rimyasa, rivuga uburenganzira bwo gutambuka icyo kimenyetso barushijeho kwitonda. Ese icyo kimenyetso gihindura iki ku mategeko agenga gutambuka mbere:",
+    "opts": [
+      "ntacyo gihindura",
+      "abo rireba nibo batambuka mbere",
+      "abatwaye ibinyabiziga binini nibo batambuka mbere",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 126,
+    "q": "Romoruki zifite ubugari ntarengwa bwa sentimetero 80 zishobora gushyirwaho akagarurarumuri kamwe gusa iyo zikuruwe n’ibinyabiziga bikurikira:",
+    "opts": [
+      "velomoteri",
+      "ipikipiki ifite akanyabiziga kuruhande",
+      "igare",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 127,
+    "q": "Amatara maremare y’ibara ryera cyangwa ry’umuhondo agomba nijoro igihe ijuru rikeye kumurika mu ntera ikurikira ku binyabiziga bifite moteri itarengeje ingufu zigera kuri sentimetero kibe 125",
+    "opts": [
+      "m100",
+      "m75",
+      "m25",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 128,
+    "q": "Iyo kuva bwije kugeza bukeye cyangwa bitewe n’uko ibintu bimeze bitagishoboka kubona muri m 200, ibinyabiziga cyangwa imitwaro bifite ubugari burenga m 2.50 iyo bigenda mu nzira nyabagendwa bigaragazwa ku buryo bukurikira: cyangwa ry’umuhondo",
+    "opts": [
+      "inyuma ni amatara abiri atukura",
+      "iyo bibaye ngombwa no ku mpera y’amabondo y’ikinyabiziga cyangwa y’imitwaro ni itara ndangaburumbarare risa n’icunga rihishije",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 129,
+    "q": "Igice cy’umuhanda kiri hakurya y’umurongo mugari wera udacagaguye ugaragaza inkombe mpimbano y’umuhanda kiba kigenewe ibi bikurikira:",
+    "opts": [
+      "guhagararwamo umwanya muto gusa",
+      "guhagararwamo umwanya muto n’umunini ndetse no kumihanda irombereje y’ibisate byinshi n’imihanda y’imodoka",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 130,
+    "q": "Iminyururu n’ibindi byuma bifashisha bishobora kuvanwaho cyangwa binagana, hatabariwemo ibimenyetso byerekana ibyerekezo bigomba gutungurwa ku kinyabiziga ku buryo igihe byizunguza bitarenga impande zihera uburumbarare bw’ikinyabiziga kandi ibyo byuma bifashisha ntibigomba gukururuka ku butaka ariko ibyo ntibibujijwe ku binyabiziga bikurikira:",
+    "opts": [
+      "imashini zihinga",
+      "ibinyabiziga bitwaye ibintu bidashobora gufata inkongi",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 131,
+    "q": "Ku binyabiziga cyangwa ibinyabiziga bikururana igice kirenga ku biziga ntigishobora kurenga ibipimo bikurikira:",
+    "opts": [
+      "iby’inyuma : m3",
+      "iby’imbere: m2.70",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 132,
+    "q": "Uretse bibonewe uruhushya, ubundi birabujijwe gushyira no gukomeza kugendesha imodoka cyangwa romoruki mu nzira nyabagendwa iyo uburemere bw’ibyikorewe burenze uburemere ntarengwa bwemewe n’ikarita iranga ikinyabiziga ariko ibyo ntibikurikizwa ku binyabiziga bikurikira:",
+    "opts": [
+      "ibinyabiziga bya police",
+      "ibinyabiziga bihinga",
+      "imashini zikoreshwa mu kubaka imihanda",
+      "ibisubizo byose ni ukuri"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 133,
+    "q": "Gushyira mu muhanda ku buryo budasanzwe ibinyabiziga bikururana birenze bitatu bigomba gutangirwa uruhusa, uretse imashini ihinga iyo zigenda uregendo rutarenze km 25, ibinyabiziga bikururana bitwaye ibyamamazwa n’ibindi biteganwa n’iri teka ariko igiteranyo cy’uburebure bw’ibyo binyabiziga bikururana ntigishobora kurenga ibipimo bikurikira:",
+    "opts": [
+      "m50",
+      "m35",
+      "m25",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 134,
+    "q": "Ibinyamitende itatu bifite moteri bigomba kugira amatara akurikira:",
+    "opts": [
+      "amatara abiri ndangambere n’amatara abiri ndanganyuma yerekana ko ikinyabiziga gihagaze",
+      "utugarurarumuri tubiri",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 135,
+    "q": "Ibyapa bibuza n’ibitegeka bikurikizwa gusa aha hakurikira:",
+    "opts": [
+      "mu masangano",
+      "mu gice cy’inzira nyabagendwa kiri hagati yaho bishinze n’inkomane ikurikiyeho ku ruhande rw’inzira bishinzeho",
+      "ibyo byapa bishyirwaho hakurikijwe intera ibitandukanya",
+      "B na C ni ibisubizo by’ukuri"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 136,
+    "q": "Icyapa cy’inyongera kerekana aho bagobokera ibinyabiziga kirangwa n’amabara akurikira:",
+    "opts": [
+      "ubururu, umweru, umutuku",
+      "umweru, umukara, ubururu",
+      "umutuku, umweru n’umukara",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 137,
+    "q": "Icyapa cyerekana uburebure bw’igice cyatera ibyago cyangwa bw’ahantu amabwiriza y’icyo cyapa agomba gukurikizwa kirangwa n’ubuso n’ibimenyetso bikurikira:",
+    "opts": [
+      "ubuso umweru, ikimenyetso ubururu",
+      "ubuso ubururu, ikimenyetso umweru",
+      "ubuso ubururu, ikimenyetso umweru n’umukara",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 138,
+    "q": "Umurongo w’umuhondo ucagaguye uciye ku nkombe nyayo y’umuhanda, umusezero w’inzira y’abanyamaguru cyangwa w’inkengero y’umuhanda yegutse uvuga ibi bikurikira:",
+    "opts": [
+      "guhagarara umwanya muto birabujijwe ku burebure bw’uwo murongo",
+      "guhagarara umwanya muto n’umunini birabujijwe ku burebure bw’uwo murongo",
+      "aho bahagarara umwanya munini cyangwa muto",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 139,
+    "q": "Ku binyabiziga cyangwa ibinyabiziga bikururana igice kirenga ku biziga ntigishobora kurenga ibipimo bikurikira:",
+    "opts": [
+      "iby’inyuma m 3.40",
+      "iby’imbere m 2.50",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 140,
+    "q": "Mu migi no ku yindi mihanda y’igihugu igenwa na minisitiri ushinzwe gutwara abantu n’ibintu uburebure ntarengwa kuri buri mitambiko 3 ifungwaho ibiziga bine ni:",
+    "opts": [
+      "toni 24",
+      "toni 10",
+      "toni 16",
+      "toni 53"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 141,
+    "q": "Iyo hagati y’uruhande rw’imbere rwa romoruki n’uruhande rw’inyuma rw’ikinyabiziga kiyikurura hari umwanya urenze m 3 ikibizirikanyije kigomba kugaragazwa ku buryo bukurikira iyo amatara y’ikinyabiziga agomba gucanwa:",
+    "opts": [
+      "agatambaro gatukura gafite nibura cm 50 z’uruhande",
+      "itara risa n’icunga rihishije rigaragara mu mbavu igihe ikibizirikanyije kimuritswe",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 142,
+    "q": "Itara ryo guhagarara ry’ibara ritukura rigomba kuba ridahumisha, kandi rigomba kugaragarira mu ntera ikurikira:",
+    "opts": [
+      "nijoro igihe ijuru rikeye nibura muri m 200",
+      "ku manywa igihe cy’umucyo nibura muri m50",
+      "nijoro nibura muri m 100 igihe ijuru rikeye",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 143,
+    "q": "Birabujijwe kongera ku mpande z’ikinyabiziga kigendeshwa na moteri cyangwa velomoteri ibi bikurikira:",
+    "opts": [
+      "imitako",
+      "ibintu bifite imigongo cyangwa ibirenga ku mubyimba kandi bishobora gutera ibyago abandi bagenzi",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 144,
+    "q": "Ikintu cyose cyatuma hahindurwa ibyanditswe bireba nyirikarita cyangwa ibiranga ikinyabiziga kigomba kumenyeshwa ibiro by’imisoro haba mu magambo cyangwa mu ibaruwa ishinganye. Ibyo bikorwa mu gihe kingana gute:",
+    "opts": [
+      "mu minsi 5",
+      "mu minsi 8",
+      "mu minsi 15",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 145,
+    "q": "Kunyuranaho bikorerwa:",
+    "opts": [
+      "mu ruhande rw’iburyo gusa",
+      "igihe cyose ni ibumoso",
+      "iburyo iyo unyura ku nyamaswa",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 146,
+    "q": "Iyo ubugari bw’inzira nyabagendwa igenderwamo n’ibinyabiziga budahagije kugirango bibisikane nta nkomyi abagenzi bategetswe:",
+    "opts": [
+      "kunyura mu nzira z’impande z’abanyamaguru",
+      "guhagarara aho bageze",
+      "koroherana",
+      "gukuraho inkomyi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 147,
+    "q": "Umuyobozi ugenda mu muhanda igihe ubugari bwawo budatuma anyuranaho nta nkomyi ashobora kunyura mu kayira k’abanyamaguru ariko amaze kureba ibi bikurikira:",
+    "opts": [
+      "umuvuduko w’abanyamaguru",
+      "ubugari bw’umuhanda",
+      "umubare w’abanyamaguru",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 148,
+    "q": "Icyapa cyerekana umuvuduko ntarengwa ikinyabiziga kitagomba kurenza gishyirwa ku binyabiziga bifite uburebure ntarengwa bukurikira:",
+    "opts": [
+      "burenga toni 1",
+      "burenga toni 2",
+      "burenga toni 24",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 149,
+    "q": "Iyo nta mategeko awugabanya by’umwihariko, umuvuduko ntarengwa w’amapikipiki mu isaha ni:",
+    "opts": [
+      "km 25",
+      "km 70",
+      "km 40",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 150,
+    "q": "Ahatari mu nsisiro umuvuduko ntarengwa wa velomoteri mu isaha ni:",
+    "opts": [
+      "km 50",
+      "km 40",
+      "km 30",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 151,
+    "q": "Birabujijwe guhagarara akanya kanini aha hakurikira:",
+    "opts": [
+      "mu duhanda tw’abanyamagare",
+      "mu duhanda twagenewe velomoteri",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 152,
+    "q": "Amatara maremare y’ikinyabiziga agomba kutamurika mu bihe bikurikira:",
+    "opts": [
+      "iyo umuhanda umurikiwe umuyobozi abasha kureba muri m 200",
+      "iyo ikinyabiziga kigiye kubisikana nikindi",
+      "iyo ari mu nsisiro",
+      "ibisubizo byose nibyo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 153,
+    "q": "Ubugari bwa romoruki ikuruwe n’igare cyangwa velomoteri ntiburenza ibipimo bikurikira:",
+    "opts": [
+      "cm 25",
+      "cm 125",
+      "cm 45",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 154,
+    "q": "Uburyo bukoreshwa kugirango ikinyabiziga kigende gahoro igihe feri idakora neza bwitwa:",
+    "opts": [
+      "feri y’urugendo",
+      "feri yo guhagarara",
+      "feri yo gutabara",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 155,
+    "q": "Nta mwanya n’umwe feri ifungiraho ushobora kurekurana n’ibiziga keretse:",
+    "opts": [
+      "iyo bireba feri y’urugendo",
+      "iyo kurekurana ari ibyakanya gato",
+      "iyo bireba feri yo guhagarara umwanya munini, ubwo kurekurana bikaba bidashoboka bidakozwe n'umuyobozi",
+      "byose ni ibisubizo by’ukuri"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 156,
+    "q": "Ikinyabiziga ntigishobora kugira amatara arenze abiri y’ubwoko bumwe keretse kubyerekeye amatara akurikira:",
+    "opts": [
+      "itara ndangamubyimba",
+      "itara ryerekana icyerekezo",
+      "itara ndangaburumbarare",
+      "ibisubizo byose ni ukuri"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 157,
+    "q": "Itara ndanganyuma rigomba gushyirwa aha hakurikira:",
+    "opts": [
+      "ku nguni y’iburyo y’ikinyabiziga",
+      "ku gice cy’inyuma ku kinyabiziga",
+      "ahegereye inguni y’ibumoso y’ikinyabiziga",
+      "ibisubizo byose ni ukuri"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 158,
+    "q": "Nibura ikinyabiziga gitegetswe kugira uduhanagurabirahuri dukurikira:",
+    "opts": [
+      "2",
+      "3",
+      "1",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 159,
+    "q": "Ibiziga by’ibinyabiziga bigendeshwa na moteri n’ibya velomoteri kimwe n’ibya romoruki zabyo bigomba kuba byambaye inziga zihagwa zifite amano n’ubujyakuzimu butari munsi ya milimetero imwe ku migongo yabyo yose, n’ubudodo bwabyo ntibugire ahantu na hamwe bugaragara kdi ntibigire aho byacitse bikomeye mu mpande zabyo. Ariko ibyo ntibikurikizwa ku binyabiziga bikurikira:",
+    "opts": [
+      "ibinyabiziga bidapakiye kdi bitajya birenza umuvuduko wa km 25 mu isaha ahateganye",
+      "ibinyabiziga bya police bijya ahatarenga km 25 uvuye aho biba",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 160,
+    "q": "Birabujijwe kugenza ibinyabiziga bigendeshwa na moteri na za romoruki zikururwa nabyo, iyo ibiziga byambaye inziga zidahagwa cyangwa inziga zikururuka zifite umubyimba uri hasi ya cm 4. Ariko ibyo ntibikurikizwa ku binyabiziga bikurikira:",
+    "opts": [
+      "ku binyabiziga by’ingabo",
+      "ibinyabiziga bihinga iyo bigendeshwa mu karere katarenga km 25 uvuye aho ziba",
+      "ibinyabiziga bya police",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 161,
+    "q": "Imirongo yera iteganye n’umurongo ugabanya umuhanda mo kabiri mu burebure bwawo ugaragaza:",
+    "opts": [
+      "ahanyurwa n’amagare na velomoteri",
+      "ahanyurwa n’ingorofani n’ibinyamitende",
+      "ahanyurwa n’abanyamaguru",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 162,
+    "q": "Iyo harimo indi myanya birabujijwe gutwara ku ntebe y’imbere y’imodoka abana badafite imyaka ikurikira:",
+    "opts": [
+      "imyaka 10",
+      "imyaka 12",
+      "imyaka 7",
+      "nta gisubizocy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 163,
+    "q": "Iyo ikinyabiziga kitagikora cyangwa cyoherejwe mu mahanga burundu ibyapa ndanga bigomba gukurwaho bikoherezwa mu biro by’imisoro, ibyo bikorwa mu gihe kingana gute:",
+    "opts": [
+      "ibyumweru bibiri",
+      "amezi abiri",
+      "ukwezi kumwe",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 164,
+    "q": "Inkombe z’inzira nyabagendwa cyangwa z’umuhanda zishobora kugaragazwa n’ibikoresho ngarurarumuri ibyo bikoresho bigomba gushyirwaho ku buryo abagenzi babibona ku buryo bukurikira:",
+    "opts": [
+      "babona gusa ibumoso bwabo ibyibara ryera",
+      "iburyo babona iby’ibara ritukura cyangwa risa n’icunga rihishije gusa",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 165,
+    "q": "Iyo kuyobya umuhanda ari ngombwa bigaragazwa kuva aho uhera no kuburebure bwawo n’icyapa gifite ubuso bw’amabara akurikira:",
+    "opts": [
+      "umukara",
+      "umweru",
+      "umutuku",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 166,
+    "q": "Ku mihanda yagenwe na minisitiri ubifite mu nshingano ibyapa biburira n’ibyapa byerekana bigomba kugaragazwa kuva bwije kugera bukeye n’urumuri rwihariye cyangwa amatara ku mihanda cyangwa ibintu ngarurarumuri. Igihe ijuru rikeye intera y’ahagaragara igomba kuba nibura:",
+    "opts": [
+      "m50",
+      "m120",
+      "m150",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 167,
+    "q": "Ibizirikisho by’iminyururu cyangwa by’insinga kimwe n’ibindi by’ingoboka bikoreshwa gusa igihe nta kundi umuntu yabigenza kandi nta kindi bigiriwe uretse gusa kugirango ikinyabiziga kigere aho kigomba gukorerwa kandi nturenze na rimwe km 20 mu isaha, ibyo bizirikisho bigaragazwa ku buryo bukurikira:",
+    "opts": [
+      "agatambaro gatukura kuri cm 50 z’umuhanda",
+      "ikimenyetso cy’itara risa n’icunga rihishije",
+      "icyapa cyera cya mpande enye zingana gifite cm 30 kuri buri ruhande",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 168,
+    "q": "Uretse mu mijyi, kuyindi mihanda yagenywe na minisiteri ushinzwe gutwara ibintu n’abantu, uburemere ntarengwa bwemewe ku binyabiziga bifatanye bifite imitambiko itatu ni:",
+    "opts": [
+      "toni 12",
+      "toni 16",
+      "toni 10",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 169,
+    "q": "Uretse mu mujyi kuyindi mihanda yajyenwe na minisitiri ushinzwe gutwara abantu n’ibintu, uburemere ntarengwa ku binyabiziga bifite imitambiko itatu cyangwa irenga hatarimo mukuzungu ni :",
+    "opts": [
+      "toni 10",
+      "toni 12",
+      "toni 15",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 170,
+    "q": "Iyo nta mategeko awugabanya by’umwihariko umuvuduko ntarengwa ku modoka zidafite ibizibuza kwiceka kuberako ariko zakozwe ni:",
+    "opts": [
+      "km 70 mu isaha",
+      "km 40 mu isaha",
+      "km 25 mu isaha",
+      "km20 mu isaha"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 171,
+    "q": "Iyo nta mategeko awugabanya by’umwihariko umuvuduko ntarengwa ku modoka zidafite ibizibuza kwiceka kuberako ariko zakozwe ni:",
+    "opts": [
+      "km 20 mu isaha",
+      "km 40 mu isaha",
+      "km 35 mu isaha",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 172,
+    "q": "Ikinyabiziga kibujijwe guhagarara akanya kanini aha hakurikira :",
+    "opts": [
+      "imbere y’ahantu nyabagendwa hinjirwa n’ahasohokerwa n’abantu benshi",
+      "mu muhanda aho ugabanyijemo ibisate bigaragazwa n’imirongo icagaguye",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 173,
+    "q": "Iyo kuva bwije kugeza bukeye cyangwa bitewe n’uko ibihe bimeze nk’igihe cy’ibihu cyangwa cy’imvura bitagishoboka kubona neza muri m 200, udutsiko twose tw’abanyamaguru nk’imperekerane cyangwa udutsiko tw’abanyeshuri bari ku murongo bayobowe n’umwarimu, iyo bagenda mu muhanda ku isonga hakaba hari abantu barenze umwe bagomba kugaragazwa kuburyo bukurikira: kabiri",
+    "opts": [
+      "imbere ni itara ry’umuhondo ritwariwe ibumoso",
+      "inyuma ni itara ryumutuku ritwariwe ibumoso n’umuntu uri ku murongo w’inyuma hafi y’umurongo ugabanya umuhanda mo",
+      "A na B ni ibisubizo by’ukuri",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 174,
+    "q": "Imburira zimurika zemerewe gukoreshwa kugirango bamenyeshe umuyobozi ko bagiye kumunyuraho aha hakurikira:",
+    "opts": [
+      "mu nsisiro cyangwa ahandi hose",
+      "ahegereye inyamaswa zikurura",
+      "hafi y’amatungo",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 175,
+    "q": "Ibinyabiziga bifite ubugari bufite ibipimo bikurikira bigomba kugira amatara ndangaburumbarare",
+    "opts": [
+      "metero 3",
+      "metero 2 na cm 50",
+      "metero 1 na cm 10",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 176,
+    "q": "Nta tara na rimwe cyangwa akagarurarumuri bishobora kuba bifunze kuburyo igice cyabyo cyo hasi cyane kimurika kiba kiri hasi y’ibipimo bikurikira kuva ku butaka igihe ikinyabiziga kidapakiye:",
+    "opts": [
+      "cm 30",
+      "cm 20",
+      "cm 50",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 177,
+    "q": "Ahari hejuru cyane y’ubuso bumurika h’amatara ndangambere na ndanganyuma ntihashobora kuba aharenze ibipimo bikurikira hejuru y’ubutaka iyo ikinyabiziga kidapakiye:",
+    "opts": [
+      "m1 na cm 50",
+      "m1 na cm 75",
+      "m 1 na cm 80",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 178,
+    "q": "Buri modoka cyangwa buri romoruki ikuruwe n’iyo modoka bishobora kugira itara risa n’icyatsi kibisi bituma umuyobozi yerekana ko yabonye ikimenyetso cy’uwitegura kumunyuraho. Iryo tara rigomba gushyirwa aha hakurikira:",
+    "opts": [
+      "hafi y’inguni y’ibumoso bw’ikinyabiziga",
+      "inyuma hafi y’impera y’ibumoso bw’ikinyabiziga",
+      "inyuma ahegereye inguni y’iburyo",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 179,
+    "q": "Ubugari bw’imizigo yikorewe n’ipikipiki ifite akanyabiziga ko kuruhande kimwe n’ubwa romoruki ikuruwe na bene icyo kinyabiziga ntibushobora kurenza ibipimo bikurikira ku bugari bw’icyo kinyabiziga kidapakiye:",
+    "opts": [
+      "m 1.25",
+      "cm 30",
+      "cm 75",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 180,
+    "q": "Mu gihe telefone yawe ihamagawe utwaye imodoka wakora iki?",
+    "opts": [
+      "Kwitaba cyangwa guhagarara ako kanya",
+      "kutayitaba",
+      "Gushyira imodoka iruhande ukayitaba",
+      "B na c ni ibisubizo byukuri"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 181,
+    "q": "Mu gihe telefone yawe ihamagawe utwaye imodoka wakora iki?",
+    "opts": [
+      "Kwitaba cyangwa guhagarara ako kanya",
+      "kutayitaba",
+      "Gushyira imodoka iruhande ukayitaba",
+      "B na c ni ibisubizo byukuri"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 182,
+    "q": "Niki wakora mbere y’uko uhindura icyerekezo?",
+    "opts": [
+      "Gutanga ikimenyetso cy’ukuboko no gukoresha amatara ndangacyerekezo.",
+      "Itegereze neza niba icyapa kikwemerera guhindura icyerekezo.",
+      "A na B n’ibisubizo by’ukuri",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 183,
+    "q": "Niki muribi wakwirinda mugihe ushaka kunyuranaho?",
+    "opts": [
+      "Nyuma y’ikona ugategereza kubona uburyo bwo kunyuranaho.",
+      "Mumuhanda w’icyerekezo kimwe",
+      "Aho utagomba kurenza ibirometero 30 mu isaha.",
+      "Ugeze mumuhanda utaringaniye neza"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 184,
+    "q": "Niki wakora mugihe usanze mu bimenyetso bimurika harimo ibara ry’umuhondo.",
+    "opts": [
+      "Kongera umuvuduko",
+      "Kugumana umuvuduko wari uriho.",
+      "Kwitegura guhagarara.",
+      "Gufata feri cyane."
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 185,
+    "q": "Utegereje gukata iburyo kwiherezo ry’umuhanda.ukingirijwe nimodoka ihagaze.niki wakora?",
+    "opts": [
+      "Guhagarara hanyuma ukagenda gake gake witonze kugezaho ureba neza.",
+      "Kwihuta wegera imbere aho ushobora kureba ugafunga ikindi cyerekezo.",
+      "Gutegereza abanyamaguru bakakumenyesha ko ntakibazo wakata.",
+      "Guhindukiza imodoka vuba kugirango ushake indi nzira wakoresha."
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 186,
+    "q": "Mugihe uri murugendo rurerure mumuhanda urombereje w’ibice byinshi.niki wakora mugihe wumva utangiye kugira ibitotsi?",
+    "opts": [
+      "Gucuranga umuziki cyane.",
+      "Kwihuta cyane kugirango usoze urugendo vuba.",
+      "Kuva mumuhanda urombereje w’ibice byinshi, ugahagarara ahantu hatekanye.",
+      "Ntagisubizo cy’ukuri kirimo."
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 187,
+    "q": "Kuki ugomba gucana amatara mugihe hatangiye kwijima?",
+    "opts": [
+      "Kugirango akerekanamuvuduko kagaragare neza.",
+      "Kugirango abandi biborohere kukubona.",
+      "Kugira ngo ujyane nabandi bayobozi bibinyabiziga.",
+      "Kuko amatara yo ku muhanda ari kwaka"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 188,
+    "q": "Urimo kugenda munzira nyabagendwa ni gute wanyura k’umuyobozi w’igare?",
+    "opts": [
+      "Kuvuza ihoni mugihe umunyuraho",
+      "Kumunyuraho umwegereye",
+      "Gusiga umwanya uhagije igihe umunyuraho",
+      "Kugabanya umuvuduko mbere y’uko umunyuraho"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 189,
+    "q": "Igihe ukurikiwe n’ikinyabiziga gitwara abarwayi gicanye amatara y’intabaza arabagirana. Wakora iki ?",
+    "opts": [
+      "Kugihigamira ako kanya ndetse byaba ngombwa ugahagarara",
+      "Kongera umuvuduko kugirango ugisige",
+      "Kugumana umuvuduko wari ufite",
+      "Guhagarara bitunguranye mu muhanda"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 190,
+    "q": "Utwaye ikinyabiziga inyuma ya romoruki.umuyobozi wayo akaguha ikimenyetso cyo kumutambukaho iburyo kandi ugana ibumoso, wakora iki ? 225Wegereye inzira y’abanyamaguru ugasanga bategereje kwambuka. Ugomba gukora iki?",
+    "opts": [
+      "Kureka abakuze n’abafite ubumuga bagatambuka mbere",
+      "Kugabanya umuvuduko witegura guhagarara",
+      "Gukoresha amatara abamenyesha kwambuka",
+      "Gukoresha ibimenyetso byamaboko bibemerera kwambuka"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 191,
+    "q": "Kumanywa urumuri rudahagije hatabona neza .Ni ayahe matara y’urugendo ugomba gukoresha.",
+    "opts": [
+      "Amatara yo kubisika na matara kamena-bihu.",
+      "Amatara kamena-bihu y’imbere",
+      "Amatara yo kubisikana",
+      "Amatara kamena-bihu y’inyuma"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 192,
+    "q": "Niyihe mpamvu ituma tugomba kugabanya umuvuduko mugihe hari ibihu ?",
+    "opts": [
+      "Igihe feri idakora",
+      "Igihe uhumishijwe n’amatara yo kubisikana",
+      "Igihe moteri imara ngo izime",
+      "Nuko biba bitoroshye kubona ikiri imbere"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 193,
+    "q": "Niki ugomba gukora igihe uhagaze ku muhanda igihe cy’ibihu?",
+    "opts": [
+      "Kureka amatara yo k,ubisikana na kamena-bihu akaguma yaka",
+      "Kureka amatara yo kubisikana akaguma yaka",
+      "Kureka amatara y’urugendo akaguma yaka"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 194,
+    "q": "Iki cyapa cyivuga iki?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Iherezo ry’Umuvuduko muto utegetswe",
+      "Umuvuduko uri hejuru 30 km/h",
+      "Ibisubizo byose ni ukuri"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_42_img_0.jpg"
+  },
+  {
+    "id": 195,
+    "q": "Icyapa gikurikira kivuze iki?",
+    "opts": [
+      "Ntihanyurwa",
+      "Birabujijwe guhagarara umwanya munini",
+      "Umuvuduko utarengeje",
+      "Inzira yabanyeshuli"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_43_img_0.png"
+  },
+  {
+    "id": 196,
+    "q": "Ni hehe byemewe kunyuranaho munzira y’icyerekezo kimwe?",
+    "opts": [
+      "ku gisate kiri Ibumoso bw’umuhanda",
+      "Kunyuranaho ntibyemewe",
+      "Ku gisate kiri iburyo bw’umuhanda gusa",
+      "Ku gisate cy’ibumoso cyangwa iburyo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 197,
+    "q": "N’uwuhe muntu ushobora gusimbura ibimenyetso byo mumuhanda, dutegetswe kubaha?",
+    "opts": [
+      "Umuyobozi w’ikinyamitende",
+      "Umunyamaguru",
+      "Umukozi ubifitiye ububasha",
+      "Umuyobozi wa bisi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 198,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Iherezo ry’ibibuzwa byose mu karere ku binyabiziga bigenda",
+      "Ntihemerewe kuhahagarara",
+      "Umuvuduko ntarengwa wemewe",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_44_img_0.jpg"
+  },
+  {
+    "id": 199,
+    "q": "Nikihe cyapa cyerekena ko nta kinyabiziga gifite moteri cyemerewe kuhanyura?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Nta gisubizo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 200,
+    "q": "iki cyapa gisobanura iki ?",
+    "opts": [
+      "Uburenganzira bwo gutambuka mbere",
+      "Nta kinyabiziga kigendeshwa na moteri",
+      "ibyerekezo bibiri by’umuhanda",
+      "Birabujijwe kunyuranaho"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": "page_46_img_0.jpg"
+  },
+  {
+    "id": 201,
+    "q": "Imbere yawe iki cyapa kikubwiye iki ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Guhagarara umwanya munini n’umwanya moto ntibyemewe",
+      "Birabujijwe kuhinjira"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": "page_46_img_1.jpg"
+  },
+  {
+    "id": 202,
+    "q": "Iki cyapa gisobanura iki?",
+    "opts": [
+      "Umuhanda uzenguruka",
+      "Igice cy’umuhanda uzenguruka",
+      "Aho banyura bazengurutse",
+      "Ibisubizo byose nibyo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": "page_47_img_0.jpg"
+  },
+  {
+    "id": 203,
+    "q": "Iki cyapa gisobanura iki?",
+    "opts": [
+      "Iteme ridahoraho",
+      "Umuhanda utaringaniye",
+      "Umuhanda w’injira mu kuzimu",
+      "Ubutaka bworoshye"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_47_img_1.jpg"
+  },
+  {
+    "id": 204,
+    "q": "Iki cyapa gisobanura iki?",
+    "opts": [
+      "Umuyoga w’intambike",
+      "Urusaku rwo mu muhanda",
+      "Ikibuga cy’indege",
+      "Ibisubizko byose nibyo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_47_img_2.png"
+  },
+  {
+    "id": 205,
+    "q": "Iki cyapa gisobanura Iki?",
+    "opts": [
+      "Iherezo Ry’umuhanda Wi Byerekezo Bibiri",
+      "Iteme rinini Kandi rirerire",
+      "Ifungana Ry’umuhanda",
+      "Iherezo ry’iteme rifunganye"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": "page_48_img_0.jpg"
+  },
+  {
+    "id": 206,
+    "q": "Iki cyapa gisobanura iki?",
+    "opts": [
+      "Isangano rifite ishusho ya T",
+      "Inzira idakomeza",
+      "Aho baterefonera",
+      "Nta gisubizo cy’ukuri"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_48_img_1.jpg"
+  },
+  {
+    "id": 207,
+    "q": "wakora iki ubonye icyi cyapa ?",
+    "opts": [
+      "guhagarara gusa igihe ibinyabiziga bikwegereye",
+      "guhagarara niyo nta kinyabiziga ubona",
+      "Guhagarara gusa niba hari abana bategereje kwambuka",
+      "Guhagarara gusa igihe ikimenyetso cyaka ari umutuku"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 208,
+    "q": "Iki cyapa gisobanura iki?",
+    "opts": [
+      "Uguhinguka ku mwaro cyangwa ku nkombe cyangwa ahegereye icyome",
+      "Inzira nyabagendwa iri kumusozi ucuramye",
+      "Umuhanda utaringaniye",
+      "Umuhanda wangijwe n’isuri"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_49_img_0.jpg"
+  },
+  {
+    "id": 209,
+    "q": "Iki cyapa gisobanura iki?",
+    "opts": [
+      "Hanyurwa na velomoteri gusa",
+      "Nta modoka",
+      "Hanyurwa nimodoka gusa",
+      "Ntihanyurwa n’amapikipiki"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": "page_50_img_0.png"
+  },
+  {
+    "id": 210,
+    "q": "Iki cyapa gisobanura iki?",
+    "opts": [
+      "Ahegereye amasangano y’inzira nyabagendwa n’inzira ya gari ya moshi ibambiye",
+      "Inzira ibambiye imbere",
+      "Inzira itabambiye itanafunze",
+      "Imbere hari ikiraro cy’amatungo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_50_img_1.png"
+  },
+  {
+    "id": 211,
+    "q": "Iki cyapa gisobanura iki?",
+    "opts": [
+      "Umuhanda wubatswe nabi",
+      "Agacuri kateza ibyago",
+      "Umuhanda utaringaniye",
+      "Akazamuko gahanamye"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_50_img_2.jpg"
+  },
+  {
+    "id": 212,
+    "q": "Iki cyapa gisobanura iki?",
+    "opts": [
+      "Guhindura icyerekezo ibumoso ugana aho bahagarara",
+      "Umuhanda udakomeza",
+      "Nti byemewe guhindura icyerekezo ibumoso",
+      "Guhindura ikirekezo ibumoso ugana ku cyome"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_51_img_0.jpg"
+  },
+  {
+    "id": 213,
+    "q": "Mu bimenyetso bimurika itara ritukura rivuga iki ?",
+    "opts": [
+      "Hagarara kereste niba ushaka gukata ibumoso",
+      "Hagarara niba ubona ntabyago byaguteza",
+      "Birabujijwe kurenga icyo kimenyetso",
+      "Wemerewe kugenda niba aho asohokera mu masangano y’umuhanda hafunze"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 214,
+    "q": "Mubimenyetso bimurika itara ry’umuhondo risobanura iki ?",
+    "opts": [
+      "Itegure kugenda",
+      "Birabujijwe gutambuka umurongo wo guhagarara umwanya muto cg igihe uwo murongo udahari icyo kimenyetso ubwacyo",
+      "A na b ni ibisubizo by’ukuri",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_52_img_0.jpg"
+  },
+  {
+    "id": 215,
+    "q": "Mubimenyetso bimurika itara ry’icyatsi risobanura iki ?",
+    "opts": [
+      "Kwitegura kugenda",
+      "Uburenganzira bwo kurenga icyo kimenyetso",
+      "Hagarara niba inzira isohoka mu isangano ry’imihanda ifunze",
+      "Ntagisubizo cyukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 216,
+    "q": "Umurongo ucagaguye wera mu muhanda usobanura iki?",
+    "opts": [
+      "Birabujijwe kuwurenga",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 217,
+    "q": "Iki cyapa gisobanura iki?",
+    "opts": [
+      "Ukugendera mu muhanda ubisikanirwamo",
+      "Ukugendera mu muhanda ubisikanirwamo ntibyemewe",
+      "Cyerekana aho umunyeegare agomba kunyura",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_53_img_0.jpg"
+  },
+  {
+    "id": 218,
+    "q": "Iki cyapa gisobanura iki?",
+    "opts": [
+      "Ahatangirwa serivisi ni muri metero 30.",
+      "Umuvuduko munini ntarengwa utegetswe ni 30 km/h.",
+      "Umuvuduko muto ntarengwa utegetswe ni 30 km/h.",
+      "Aho ibinyabiziga bihagarara ni imbere mu birometero 30."
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": "page_53_img_1.png"
+  },
+  {
+    "id": 219,
+    "q": "Iki cyapa gisobanura iki? nyabagendwa n’inzira ya gari ya moshi hatabambiye",
+    "opts": [
+      "Imbere hari umuyobozi w’amatungo.",
+      "Imbere hari inzira ya gari ya moshi.",
+      "Ahegereye amasangano y’inzira",
+      "Inkomane ibambiye."
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": "page_54_img_0.png"
+  },
+  {
+    "id": 220,
+    "q": "Muri iri sangano ry’umuhanda hari icyapa gisobanura “guhagarara” n’umurongo wera urombereje munzira . Niyihe mpamvu hari iki cyapa cyo “guhagarara” hano?",
+    "opts": [
+      "Biragoye kubona neza mu muhanda munini",
+      "Umuvuduko mu muhanda munini wavanyweho",
+      "Ni mwisangano ry’umuhanda rikoreshwa cyane",
+      "Hari imirongo iburira ibyago bitunguranye"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_54_img_1.jpg"
+  },
+  {
+    "id": 221,
+    "q": "Ni iki gikenewe muri ibi bikurikira kugirango ubashe gutwara imodoka mu muhanda biteganywa nitegeko",
+    "opts": [
+      "Uruhushya rwa burundu rwo gutwara ibinyabiziga rugifite agaciro",
+      "Ubwishingizi bw’ikinyabizaga bugifite agaciro",
+      "Icyemezo cy’iyandikwa ry’ikinyabiziga",
+      "Ibisubizo byose nibyo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 222,
+    "q": "Ikinyabiziga gishya gikenerwa gusuzumwa bwambere nyuma y’igihe kingana iki ?",
+    "opts": [
+      "Nyuma y’umwaka umwe",
+      "Nyuma y’imyaka ibiri",
+      "A na b ni ibisubizo by’ukuri",
+      "Nta gisubizo cy’ukuri"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 223,
+    "q": "Ni ryari ushobora kwakiriza icyarimwe amatara yose ndangacyerekezo y’ikinyabiziga ?",
+    "opts": [
+      "Mu gihe ushaka kuburira abandi bakoresha umuhanda",
+      "Mu gihe ikinyabiziga cyawe gishobora guteza ibyago",
+      "A na b ni ibisubizo by’ukuri",
+      "Ntagisubizo cy’ukuri"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 224,
+    "q": "Ugeze ahabereye impanuka yo mumuhanda bwambere ugasanga abakomeretse bikomeye. wakiriza icyarimwe amatara y’ibyerekezo byombi, niki kindi ushobora gukora?",
+    "opts": [
+      "Guhagarika ibinyabiziga bindi no kubasaba ubufasha",
+      "A na b ni ibisubizo by’ukuri",
+      "Nta gisubizo cy’ukuri"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 225,
+    "q": "Wakoze impanuka yo mu muhanda , ni ikihe cyangombwa polisi ishobora kugusaba kucyerekana ?",
+    "opts": [
+      "Icyemezo cy’iyandikwa ryi ikinyabiziga",
+      "Uruhushya rwagateganyo",
+      "Imikorere y’ikinyabiziga"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 226,
+    "q": "Uhuye n’ingorane utwaye ikinyabiziga , mu muhanda ufite ibyerekezo bibiri, ufite ikimenyetso kiburira cya mpandeshatu . wagishyira mu ntera ingana iki uvuye aho ikinyabiziga cyahagaze",
+    "opts": [
+      "Metero 5",
+      "Metero 25",
+      "Metero 45",
+      "Metero 100"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 227,
+    "q": "Umuyobozi usunika ipikipiki agomba gufatwa nka:",
+    "opts": [
+      "Umunyamaguru",
+      "Umuyobozi w’ikinyabiziga",
+      "Umugenzi",
+      "A na b ni ibisubizo by’ukuri"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 228,
+    "q": "Icyapa gikoze mw’ishusho ya mpandeshatu kimenyesha:",
+    "opts": [
+      "ibibujijwe",
+      "ibitegetswe",
+      "ntagisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 229,
+    "q": "Iki cyapa gisobanura:",
+    "opts": [
+      "Ntihanyurwa n’abanyamaguru",
+      "Akayira kabanyamaguru",
+      "Aho abanayamaguru bambukira",
+      "B na c ni ibisubizo by’ukuri"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_58_img_0.png"
+  },
+  {
+    "id": 230,
+    "q": "Iki cyapa gisobanura iki?",
+    "opts": [
+      "Hoteli",
+      "Ibitaro",
+      "Ahagenewe kugwa kajugujugu",
+      "B na c ni ibisubizo by’ukuri"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_59_img_0.jpg"
+  },
+  {
+    "id": 231,
+    "q": "iki cyapa kibuza abayobozi bibinyabiziga kunyuranaho :",
+    "opts": [
+      "iburyo",
+      "ibumoso",
+      "iburyo n’ibumoso",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_60_img_0.png"
+  },
+  {
+    "id": 232,
+    "q": "Iki cyapa kibuza kunyuranaho ibumoso ku binyabiziga bikurikira :",
+    "opts": [
+      "ku binyabiziga byose",
+      "ku binyabiziga byose bifite moteri",
+      "kubinyabiziga byose uretse ibinyamitende ibiri n’amapikipiki adafite akanyabiziga ko k’uruhande",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": "page_60_img_0.png"
+  },
+  {
+    "id": 233,
+    "q": "iki kimenyetso cyaka kinyemerera gukomeza:",
+    "opts": [
+      "yego",
+      "yego ariko utanga inzira kubanyamaguru",
+      "yego utanga inzira kubandi bayobozi b’ibinyabizaga baturutse mukindi cyerekezo",
+      "oya"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": "page_61_img_0.jpg"
+  },
+  {
+    "id": 234,
+    "q": "Mu muhanda ufite uruhererekane rw’amakoni, feri y’urugendo ikoreshwa ryari?",
+    "opts": [
+      "Mbere ya buri koni",
+      "Muri buri koni",
+      "Nyuma ya buri koni",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 235,
+    "q": "Iki cyapa gisobanura :",
+    "opts": [
+      "utubuye dutaruka mu muhanda",
+      "umuhanda urimo amazi",
+      "umuhanda unyerera",
+      "a na b ni bisubizo by’ukuri"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_62_img_0.jpg"
+  },
+  {
+    "id": 236,
+    "q": "ariko nta ngofero yindi yabigenewe ufite. wamutwara?",
+    "opts": [
+      "yego",
+      "yego usibye urugendo rurerure",
+      "yego usibye urugendo rugufi",
+      "Oya"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 237,
+    "q": "Ni ikihe cyapa cy’inyemerera gutambuka mbere mu masangano y’umuhanda?",
+    "opts": [
+      "Icyapa B3",
+      "Icyapa A22 a",
+      "Icyapa A 20",
+      "Ibisubizo byose ni ukuri"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_63_img_0.jpg"
+  },
+  {
+    "id": 238,
+    "q": "Mbere yo kunyura kumuyobozi w’ikinyabiziga cy’imitende ibiri, ngomba gucana akaranga cyerekezo k’ibumoso?",
+    "opts": [
+      "Yego buri gihe",
+      "Yego igihe hari ikinyabiziga kinkurikiye",
+      "Yego iyo nkurikiwe nibindi binyabiziga by’imitende ibiri",
+      "Oya nta na rimwe kunyura kubinyabiziga by’imitende ibiri"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 239,
+    "q": "Nshobora kunyuraho umuyobozi w’ikinyabiziga wahagaze imbere y’inzira yabanyamaguru?",
+    "opts": [
+      "yego",
+      "yego nyuma yo kuvuza ihoni",
+      "yego mu gihe nkurikiwe n’ibindi binyabiziga",
+      "Oya"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 240,
+    "q": "Hejuru y’aka kanunga:",
+    "opts": [
+      "Nshobora kunyura ku kinyabiziga icyo aricyose mu gihe nagabanyije umuvuduko",
+      "nshobora kunyura gusa kubinyabiziga by’imitende ibiri",
+      "kunyuranaho ibumoso birabujijwe",
+      "a na b ni ibisubizo by’ukuri"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 241,
+    "q": "Ugeze bwa mbere ahabereye impanuka yo mu muhanda harimo inkomere wakora iki ?",
+    "opts": [
+      "gusohora inkomere mu kinyabiziga",
+      "kubaha icyo kunywa",
+      "ku menyesha impanuka no guhamagara ubutabazi",
+      "nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 242,
+    "q": "Mugihe ikinyabiziga cyacu bakinyuzeho",
+    "opts": [
+      "Tugomba kugabanya umuvuduko",
+      "Tugomba kongera umuvuduko",
+      "Tugomba kongera umuvuduko n’ubwitonzi",
+      "Nta gisubizo cy’ ukuri kirimo"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 243,
+    "q": "Ntibyemewe gukoresha telephone",
+    "opts": [
+      "Mu biro bya leta",
+      "Mu biro bya Polisi",
+      "Igihe utwaye ikinyabiziga",
+      "Ibisubizo byose ni ukuri"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 244,
+    "q": "Mbere yo kunyura ku kindi kinyabiziga, ni ngombwa kumenya ko:",
+    "opts": [
+      "Nta kindi kinyabiziga kinturutse inyuma",
+      "Umuhanda ubona neza, no kwitondera kunyuranaho",
+      "Ikinyabiziga kinturutse imbere gishaka gukatira I buumoso",
+      "Nta gisubizo cy’ukuri"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 245,
+    "q": "Ikindi kinyabiziga kiguturutse inyuma kiguterera amatara y’urumuri rumyasa, wakora iki?",
+    "opts": [
+      "Kongera umuvuduko kugira ngo intera iri hagati yawe n’ukuri inyuma igumeho",
+      "Fata feri y’urugendo kugira ngo umwereke ko ugiye guhagarara",
+      "Emerera icyo kinyabiziga kugutambukaho niba imbere ntacyago gihari",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 246,
+    "q": "Mu gihe Umuntu ufite ubumuga bwo kutabona yambuka umuhanda yitwaje inkoni yera y’abatabona:",
+    "opts": [
+      "Umuyobozi w’ikinyabiziga agomba gufata iyo nkoni nk’icyapa kimumenyesha ko agomba guhagarara",
+      "Vuza ihoni ukomeze",
+      "Gabanya nurangiza ukomeze witonze",
+      "Ibisubizo byose ni ukuri"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 247,
+    "q": "Amatara y’urugendo, mu gihe cy’ibihu:",
+    "opts": [
+      "Ni meza kuko atuma ureba kure",
+      null,
+      "Akwizeza ko abandi bakubona",
+      "Nta gisubizo cy’ukuri"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 248,
+    "q": "Gutwara uzungazunga mu muhanda:",
+    "opts": [
+      "Ni bibi ku kinyabiziga cy’imitende ibiri",
+      "Ni bibi igihe cyose",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 249,
+    "q": "Telephone ngendanwa ntigomba gukoreshwa:",
+    "opts": [
+      "Ahari ibimenyetso bimurika",
+      "Igihe utwaye ikinyabiziga Ku muvuduko wa 20km/h",
+      "A na B ni ibisubizo by’ukuri",
+      "Nta gisubizo cy’ukuri"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 250,
+    "q": "Kunyuranaho bibujijwe gusa igihe:",
+    "opts": [
+      "Igihe mu muhanda hagati hashushanyijemo umurongo w’umweru ucagaguye.",
+      "Umuhanda ushushanyijwemo umurongo wera udacagaguye",
+      "Ikinyabiziga gitwawe ku musozi unyerera",
+      "Nta gisubizo cy’ukuri"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 251,
+    "q": "Mu gihe utwaye ikinyabiziga ni joro ucanye amatara maremare ugahura n’ikindi kinyabiziga giturutse mu kindi cyerecyezo:",
+    "opts": [
+      "Gukomeza ibumoso",
+      "Kuzimya ucana amatara maremare n’amagufi",
+      "Kuzimya amatara maremare kugeza ikindi kinyabiziga gitambutse",
+      "Nta gisubizo cy’ukuri kirimo"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 252,
+    "q": "Igihe umuyobozi w’inyamaswa, afite inyamaswa idatuje, asaba ko ibinyabiziga bihagarara:",
+    "opts": [
+      "Umuyobozi w’ikinyabizigaagomba kuvuza ihoni agukomeza",
+      "Umuyobozi w’ikinyabiziga agomba kugabanya umuvuduko",
+      "Ibisubizo byose ni ukuri"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 253,
+    "q": "Kuvuza ihoni bibujijwe:",
+    "opts": [
+      "Ku musigiti, ku rusengero, ku rutambiro",
+      "Hafi y’ibitaro",
+      "Hafi y’ubuyobozi bwa polisi",
+      "Nta gisubizo cy’ukuri"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 254,
+    "q": "Icyemezo cy’Isuzuma ry’ikinyabiziga kimara igihe kingana iki?",
+    "opts": [
+      "Amezi 6 kubinyabiziga bikora ubucuruzi",
+      "Amezi 12 ku binyabiziga bidakora ubucuruzi",
+      "Imyaka 2",
+      "A na B ni ibisubizo by’ukuri"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 255,
+    "q": "N’iyihe myifatire myiza wagira ugeze aho abana bari hafi y’inzira nyabagendwa?",
+    "opts": [
+      "Itonde , witegereze ni biba ngongwa ubaburire unitegura kuba wahagarara.",
+      "Ihute urenge aho abo bana bari",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 256,
+    "q": "Umuyobozi w’ikinyabiziga yegereye aho umwana w’umuhungu utwaye akagare k’abana asezera ku nshuti ye . N’iyihe myifatire myiza wagira imbere yabo?",
+    "opts": [
+      "Ikomereze nkaho ataragera munzira nyabagendwa",
+      "Itegure kureka uwo mwana w’umuhungu atambuke, kuko yajya mu muhanda atitaye ku kinyabiziga cyawe",
+      "Gabanya umuvuduko ubwire uwo mwana yambuke ukoresheje ibimenyetso",
+      "Komeza nkaho uwo mwana akiri munzira y’abanyamaguru"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 257,
+    "q": "Nk’umuyobozi w’ikinyabiziga, n’iyihe myitwarire wagira?",
+    "opts": [
+      "Umuyobozi w’ikinyabiziga agomba gukomeza",
+      "Umuyobozi w’ikinyabiziga agomba kuguma mu ruhande rw’iburyo kugira ngo ahe inzira umumotari",
+      "Umuyobozi w’ikinyabiziga agomba gutegereza",
+      "Umuyobozi w’ikinyabiziga agomba gutanga inzira ayiha umu motari"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_69_img_0.jpg"
+  },
+  {
+    "id": 258,
+    "q": "Umuyobozi w’ikinyabiziga ageze hafi y’inzira y’abanyamaguru yakwitwara ate?",
+    "opts": [
+      "Kugabanya umuvuduko mu gihe cyiza, ukitegura guhagarara",
+      "Gukomeza agendera ku muvuduko uri hejuru, mu gihe umunyamaguru ategereje",
+      "Kuguma ku muvuduko yari afite mu gihe umunyamaguru atarambuka",
+      "Kuvuza ihoni akaguma ku muvuduko yahozeho"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 259,
+    "q": "Umuyobozi w’ikinyabiziga akurikiye ibinyabiziga bibiri, yifuza kubinyuraho. N’iki yashingiraho mbere yo kubanyuraho?",
+    "opts": [
+      "Ugomba kuzinyuraho zombi",
+      "Sibyiza ko yazinyuraho atabasha kureba neza imbere ye",
+      "Ibyapa by’aho ageze ntibimwemerera kunyuranaho",
+      "Imbere har’inzira y’abanyamaguru"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 260,
+    "q": "N’ayahe matara umuyobozi w’ikinyabiziga agomba gukoresha mugihe cy’ibihu?",
+    "opts": [
+      "Amatara kamena bihu y’imbere n’ay’inyuma hamwe n’amatara magufi",
+      "Amatara kamenabihu y’imbere n’ay’inyuma",
+      "Amatara magufi",
+      "Urumuri rusanzwe"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 261,
+    "q": "Muri ibi binyabiziga n’ikihe gihagaze nabi?",
+    "opts": [
+      "Ibinyabiziga byombi",
+      "Ikinyabiziga cy’icyatsi",
+      "Ikinyabiziga cy’umutuku",
+      "Nta n’imwe"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_72_img_0.jpg"
+  },
+  {
+    "id": 262,
+    "q": "N’iki umuyobozi w’ikinyabiziga yakora aramutse ahumishijwe n’urumuri rw’amatara yikinyabiziga giturutse mu kindi cyerekezo?",
+    "opts": [
+      "humisha ikinyabiziga giturutse mu kindi cyerekezo ucana amatara maremare.",
+      "Egera kunkombe y’iburyo bw’umuhanda nibinashobioka ugabanye umuvuduko.",
+      "Canira amatara ikinyabiziga kiva mukindi cyerekezo",
+      "Ongera umuvuduko kugira ngo usohoke mururwo rumuri vuba bishoboka"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 263,
+    "q": "Niki umuyobozi w’ ikinyabiziga akwiriye kumenya mugihe akurikiye umuyobozi wikinyamitende ibiri kandi imodoka y’ umweru iri gusubira inyuma ijya mumuhanda?",
+    "opts": [
+      "Umuyobozi wikinyabiziga gisubira inyuma azahagarara nabona umuyobozi w’ ikinyabimitende ibiri",
+      "Umuyobozi w’ ikinyamitende ibiri ashobora gusaba umuyobozi w’ ikinyabiziga gisubira inyuma guhagarara",
+      "Amatara yoguhagarara ashobora kuzima ikinyabiziga gikomeza gusubira inyuma",
+      "Umuyobozi w’ ikinyamitende ashobora guhagarara bitunguranye"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 264,
+    "q": "Aha umuyobozi w’ ikinyabiziga ashobora kunyura kuri aba abanyamagare?",
+    "opts": [
+      "Oya, umuyobozi ntashobora kureba imbere neza",
+      "Yego, kuko umurongo wera ucagaguye udashobora kuba udacagaguye.",
+      "Yego, abanyamagare bazumva imodoka bave munzira",
+      "Yego, kuko buri kinyabiziga kiva mukindi cyerekezo gishobora kuguha inzira"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_75_img_0.jpg"
+  },
+  {
+    "id": 265,
+    "q": "Aha niki umuyobozi w’ ikinyabiziga yakora?",
+    "opts": [
+      "Kwemerera abanyamaguru kwambuka umuhanda",
+      "Kuvuza ihoni agakomeza",
+      "Tengereza munzira y’ abanyamaguru kugeza imidoka izimye",
+      "Kongera umuvuduko mbere yuko abanyamaguru bambuka"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_75_img_1.jpg"
+  },
+  {
+    "id": 266,
+    "q": "Niki umuyobozi w’ikinyabiziga yakora mu gihe abonye icyapa kiburira cya mpande eshatu gitukura mu muhanda?",
+    "opts": [
+      "Hagarara utegereze amabwiriza",
+      "Umuyobozi w’ikinyabiziga agomba kugabanya umuvuduko ateganya icyago imbere ye",
+      "Kukireka, ukagumana umuvuduko ufite ugakomeza",
+      "Hagarara kuri icyo cyapa cya mpande eshatu mbere yo gukomeza"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 267,
+    "q": "Niki umuyobozi w’ikinyabiziga agomba gukora ahuye n’amatungo mu muhanda?",
+    "opts": [
+      "Kuvuza ihoni kugirango zihunge",
+      "Umuyobozi w’ikinyabiziga agomba kugabanya umuvuduko zigatambuka",
+      "Kwatsa amatara maremare kugirango utambuke wihuta mu buryo bushoboka bwose",
+      "Kuvuza ihoni ukanyuraho witonze"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 268,
+    "q": "Niki umuyobozi w’ikinyabiziga yakora abonye otobisi iri kuva aho zagenewe guhagararwamo?",
+    "opts": [
+      "Gukomeza iruhande kuko ufite uburenganzira bwo gukomeza",
+      "Gabanya umuvuduko maze ureke ikomeze",
+      "Gerageza unyureho kugirango atagutinza",
+      "Menyesha umuyobozi wa otobisi aguhe inzira"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 269,
+    "q": "Niki umuyobozi w’ikinyabiziga yakora mugihe ahuye n’ikinyabiziga cyakije itara ry’umuhondo rimyatsa?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi",
+      "Kugabanya umuvuduko witegura guhagarara"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 270,
+    "q": "Umuyobozi w’ikinyabiziga yakara iki mu gihe anyuzweho nikindi kinyabiziga?",
+    "opts": [
+      "Gukomezanya umuvuduko warufite",
+      "Kujya i buryo",
+      "Kujya I bumoso",
+      "Kwongera umuvuduko"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 271,
+    "q": "Ugeze mu masangano y’umuhanda aho usanga ibimenyetso bimurika bidakora, wakora iki igihe umukozi ubifiye ububasha aguhaye iki kimenyesto ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Guhagarara kumurongo wo guhagarara umwanya moto",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 272,
+    "q": "Umurongo ucagaguye uvuga ko buri muyobozi abujijwe kuwurenga uretse mu gihe:",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi",
+      "Ibi bisubizo byose nibyo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 273,
+    "q": "Igice cy’inzira nyabagendwa kigarukira kumirongo ibiri yera icagaguye ibangikanye kandi gifite ubugari budahagije kugirango imodoka zitambuke neza kiba ari:",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Agahanda k’amagare",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 274,
+    "q": "Icyapa kimenyesha kugendera mu muhanda ubisikanirwamo gifite:",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ishusho ya mpandeshatu mw’ibara ritukura, ubuso bwera n’ikirango cy’umukara",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 275,
+    "q": "Ikinyabiziga kigendeshwa na moteri n’ikinyabiziga gikururwa n’inyamaswa ntibishobora gukurura :",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Ibinyabiziga birenze bibiri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 276,
+    "q": "Iki cyapa gisobanura ibi bikurikira:",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "gutambuka mbere kw’ibinyabiziga bituruka aho ujya",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_87_img_0.png"
+  },
+  {
+    "id": 277,
+    "q": "Utugarurarumuri turi ku ruhande rw’imbere rw’ikinyabiziga tugomba gusa:",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "n’umweru",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 278,
+    "q": "Iki cyapa kivuga:",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "gutambuka mbere y’ibinyabiziga biturutse imbere",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": "page_88_img_0.png"
+  },
+  {
+    "id": 279,
+    "q": "Iki cyapa kigizwe:",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "ishusho mpandeshatu,ubuso umweru",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": "page_89_img_0.png"
+  },
+  {
+    "id": 280,
+    "q": "Iki cyapa kivuga:",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "ifungana ry’umuhanda w’akayira gasatira umuhanda ibumoso",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_89_img_1.png"
+  },
+  {
+    "id": 281,
+    "q": "Umuyobozi ubonye ko hari undi umukurikiye ashaka kumunyuraho agomba kubahiriza ibi bikurikira :",
+    "opts": [
+      "kwegera i ruhande rw’iburyo bw’umuhanda",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 282,
+    "q": "Icyi cyapa gisobanura :",
+    "opts": [
+      "ntihanyurwa mu byerekezo byombi",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 283,
+    "q": "Iki cyapa kivuga:",
+    "opts": [
+      "ikoni iburyo",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_91_img_0.png"
+  },
+  {
+    "id": 284,
+    "q": "Iyo umuhanda ugabanijemo ibisate bibiri kandi ugendwamo mu byerekezo byombi umuyobozi abujijwe :",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "kugendera mu gisate cy’ibumoso",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 285,
+    "q": "Icyapa kimenyesha kugendera mu muhanda ubisikanirwamo gifite:",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ishusho ya mpandeshatu mw’ibara ritukura, ubuso bwera n’ikirango cy’umukara",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 286,
+    "q": "Icyapa cyerekana inzira y’amatungo itegetswe giteye:",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi",
+      "mpande eshatu mu buso bw’ibara ry’umweru n’ishusho y’inka mu ibara ry’umukara"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 287,
+    "q": "Icyapa cyerekana ko bibujijwe kuvuza amahoni kirangwa na :",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "ishusho y’uruziga, ubuso bw’umweru, ikiranga cy’umukara",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 288,
+    "q": "Ibyapa biburira nibyo gutambuka mbere birangwa:",
+    "opts": [
+      "ishusho mpandeshatu mw’ibara ritukura , ubuso bwera n’ ikiranga mu ibara ry’umukara",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 289,
+    "q": "Ibyapa biburira bibereyeho kumenyesha umugenzi :",
+    "opts": [
+      "ko hari icyago",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 290,
+    "q": "Ibyapa by’inyongera bishobora kumenyesha.",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "ubugerure cyangwa amarengamategeko rusange cyangwa ibibujijwe ndetse n’ibitegetswe byihariye",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 291,
+    "q": "Ishusho y’icyapa kivuga’’ugukikira”bitegetswe ni :",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "uruziga",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 292,
+    "q": "Icyapa kivuga “icyerekezo gitegetswe”kigizwe n’ikirango cy’ibara :",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "ubururu n’ikirango cy’umweru",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 293,
+    "q": "Iki kimenyetso gitanzwe n’umukozi ubifitiye ububasha cyo guhagarara :",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "ku bakoresha umuhanda bose bamuturutse imbere n’inyuma",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_94_img_0.jpg"
+  },
+  {
+    "id": 294,
+    "q": "Umuhanda wambukiranya inzira ya gariyamoshi",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "ngomba guhagarara munsi yitara ry’umutuku rimyatsa",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 295,
+    "q": "Kuri iki cyapa cyo mu muhanda cyambere kintegeka ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "birabujijwe kugendera kumuvuduko uri hejuru ya 30km/h",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": "page_99_img_0.jpg"
+  },
+  {
+    "id": 296,
+    "q": "Mpagaze mu murongo wo guhagarara umwanya muto",
+    "opts": [
+      "Nshobora gukata ibumoso",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 297,
+    "q": "Ndashaka kugata ibumoso. Imodoka y’icyatsi yaje irahagarara. Ninde ufite uburenganzira bwo gutambuka mbere?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "imodoka y’icyatsi ifite uburenganzira bwo gutambuka mbere",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_100_img_0.png"
+  },
+  {
+    "id": 298,
+    "q": "Mfite uburenganzira bwo gutambuka muri iri sangano ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "yego , bitewe noho ngana",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": "page_100_img_1.png"
+  },
+  {
+    "id": 299,
+    "q": "Ndi kumuvuduko wa 20km/h. nshobora gukomeza muri iri sangano ry’umuhanda?",
+    "opts": [
+      "oya",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_101_img_0.jpg"
+  },
+  {
+    "id": 300,
+    "q": "Umuyobozi wikinyabiziga aritegura kunyuraho ibumoso :",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "nshobora kumunyura nciye ibumoso ariko mbonye ko mfite umwanya uhagije",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": "page_101_img_1.jpg"
+  },
+  {
+    "id": 301,
+    "q": "Ndashaka gupariki ikinyabiga iburyo kunzira y’abanyamaguru",
+    "opts": [
+      "biremewe munsi yicyi cyapa",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_102_img_0.jpg"
+  },
+  {
+    "id": 302,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Hagarara akanya gato",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_102_img_1.jpg"
+  },
+  {
+    "id": 303,
+    "q": "Iki cyapa gisobanura iki mu nkomane ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Tanga inzira ku binyabiziga bigenda mu muhanda munini wegera",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": "page_103_img_0.png"
+  },
+  {
+    "id": 304,
+    "q": "Iki cyapa gisobanura iki aho banyura bazengurutse ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Tanga inzira ku binyabiziga biturutse i bumoso",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_103_img_1.png"
+  },
+  {
+    "id": 305,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi",
+      "Kata i bumoso gusa"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": "page_104_img_0.jpg"
+  },
+  {
+    "id": 306,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Kata i buryo gusa",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": "page_104_img_1.jpg"
+  },
+  {
+    "id": 307,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Birabujijwe gukata i buryo",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_104_img_2.jpg"
+  },
+  {
+    "id": 308,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi",
+      "Birabujijwe gukata ibumoso"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": "page_105_img_0.jpg"
+  },
+  {
+    "id": 309,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Birabujijwe guhindukira",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_105_img_1.jpg"
+  },
+  {
+    "id": 310,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Birabujijwe guhagara umwanya munini",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_106_img_0.png"
+  },
+  {
+    "id": 311,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Inzira y’iminyamitende n’abanyamaguru itegetswe",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 2,
+    "fact": "",
+    "image": "page_106_img_1.jpg"
+  },
+  {
+    "id": 312,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ntihanyurwa n’ibinyabiziga bigenewe gutwara ibicuruzwa",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_106_img_2.png"
+  },
+  {
+    "id": 313,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Inkomane banyuramo bazengurutse",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_107_img_0.png"
+  },
+  {
+    "id": 314,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi",
+      "Ukugendera mu muhanda ubisikanirwamo"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": "page_107_img_1.png"
+  },
+  {
+    "id": 315,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Akamanuko gashobora gutera ibyago",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_107_img_2.png"
+  },
+  {
+    "id": 316,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Akazamuko gashinze cyane",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_108_img_0.png"
+  },
+  {
+    "id": 317,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi",
+      "Umuhanda unyerera"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": "page_108_img_1.png"
+  },
+  {
+    "id": 318,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Abana",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_108_img_2.png"
+  },
+  {
+    "id": 319,
+    "q": "Mu byapa bikurikira , ni ikihe cyerekana umuhanda udakomeza:",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Icyapa E14",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 320,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Tanga inzira",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_109_img_0.png"
+  },
+  {
+    "id": 321,
+    "q": "Muri ibi byapa bikurikira ni ikihe cyerekana ko umuyobozi ukibonye yemerewe gutambuka mbere y'abaturutse aho agana mu nzira ifunganye:",
+    "opts": [
+      "Icyapa B6",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_110_img_0.jpg"
+  },
+  {
+    "id": 322,
+    "q": "Iki cyapa:",
+    "opts": [
+      "Aho banyura bazengurutse",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_110_img_1.png"
+  },
+  {
+    "id": 323,
+    "q": "Ni ikihe icyapa gisobanura umuhanda w'icyerekezo kimwe:",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Icyapa E13a",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": null
+  },
+  {
+    "id": 324,
+    "q": "Iki cyapa gisobanura iki ?",
+    "opts": [
+      "Iherezo ry’ umuhanda urombeje w’ibice byinshi",
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 0,
+    "fact": "",
+    "image": "page_112_img_0.png"
+  },
+  {
+    "id": 325,
+    "q": "Iki kimenyetso kiri mu muhanda kivuze iki ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Umuyobozi abujijwe kukirenga",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_112_img_1.jpg"
+  },
+  {
+    "id": 326,
+    "q": "Mu gihe utwaye ikinyabiziga uva kuri A ugana kuri B, Iki kimenyetso kiri mu muhanda kivuze iki ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi",
+      "Umuyobozi w’ikinyabiziga ashobora kunyuranaho mu gihe bitateza icyago"
+    ],
+    "ans": 3,
+    "fact": "",
+    "image": "page_113_img_0.jpg"
+  },
+  {
+    "id": 327,
+    "q": "Mu gihe utwaye ikinyabiziga uva kuri A ugana kuri B, Iki kimenyetso kiri mu muhanda kivuze iki ?",
+    "opts": [
+      "Nta gisubizo cy'ukuri kirimo",
+      "Umuyobozi w’ikinyabiziga abujijwe kunyuranaho arenze imirongo yera",
+      "Ibisubizo byose ni ukuri",
+      "Nta na kimwe muri ibi"
+    ],
+    "ans": 1,
+    "fact": "",
+    "image": "page_113_img_1.jpg"
+  }
+];
+// ═══ DATA ═══
+const CATS = [
+  {key:'traffic',rw:"Amategeko y'Umuhanda",en:"Traffic Rules",icon:"📋",color:"#4ECDC4"},
+  {key:'signs',rw:"Ibimenyetso by'Inzira",en:"Road Signs",icon:"🚦",color:"#FF6B35"},
+  {key:'speed',rw:"Umuvuduko & Umutekano",en:"Speed & Safety",icon:"⚡",color:"#45B7D1"},
+];
+
+const BADGES = [
+  {id:"first",icon:"🎯",en:"First Steps",rw:"Intambwe ya Mbere",check:s=>s.xp>=10},
+  {id:"streak3",icon:"🔥",en:"On Fire",rw:"Umunyamwete",check:s=>s.streak>=3},
+  {id:"streak7",icon:"🌟",en:"Week Warrior",rw:"Intwari y'Icyumweru",check:s=>s.streak>=7},
+  {id:"perfect",icon:"💎",en:"Perfect Lesson",rw:"Isomo Rizima",check:s=>s.perfectLessons>=1},
+  {id:"halfway",icon:"🏅",en:"Halfway There",rw:"Hagati y'Inzira",check:s=>s.xp>=500},
+  {id:"master",icon:"🎓",en:"License Ready!",rw:"Witeguye Permis!",check:s=>s.examPassed},
+];
+
+// ═══ STATE ═══
+let state = {
+  screen:'auth', authMode:'login', user:null, lang:'rw',
+  xp:0, level:1, streak:0, hearts:5, lastActive:null,
+  mastered:[], attempts:{}, weak:[], badges:[],
+  perfectLessons:0, totalLessons:0, examPassed:false, examScore:null,
+  lessonCat:null, lessonQs:[], lessonIdx:0,
+  lessonScore:{c:0,w:0,xp:0}, lessonAnswered:false,
+  lessonSelected:null, lessonDone:false,
+  examQs:[], examIdx:0, examAnswers:{}, examAnswered:false,
+  examSelected:null, examTimeLeft:1200, examTimer:null, examDone:false, examResult:null,
+  xpToast:null, shaking:false, newBadge:null,
+  dailyGoal:10, todayMastered:0, todayDate:null,
+  notifyEnabled:false, notifyTime:'08:00',
+};
+
+function save(){
+  const d={user:state.user,lang:state.lang,xp:state.xp,level:state.level,streak:state.streak,hearts:state.hearts,lastActive:state.lastActive,mastered:state.mastered,attempts:state.attempts,weak:state.weak,badges:state.badges,perfectLessons:state.perfectLessons,totalLessons:state.totalLessons,examPassed:state.examPassed,examScore:state.examScore,dailyGoal:state.dailyGoal,todayMastered:state.todayMastered,todayDate:state.todayDate,notifyEnabled:state.notifyEnabled,notifyTime:state.notifyTime};
+  try{localStorage.setItem('rwandadrive',JSON.stringify(d));}catch(e){}
+}
+function load(){
+  try{const d=JSON.parse(localStorage.getItem('rwandadrive')||'{}');Object.assign(state,d);}catch(e){}
+}
+function resetDailyIfNewDay(){
+  const today=new Date().toDateString();
+  if(state.todayDate!==today){state.todayDate=today;state.todayMastered=0;}
+}
+function getLevelInfo(xp){
+  const t=[0,100,250,500,900,1400,2000,2800,5000,7000];
+  let lv=1;
+  for(let i=0;i<t.length;i++) if(xp>=t[i]) lv=i+1;
+  const cur=t[Math.min(lv-1,t.length-1)],nxt=t[Math.min(lv,t.length-1)];
+  return{lv,pct:nxt>cur?Math.min(100,Math.round(((xp-cur)/(nxt-cur))*100)):100,toNext:Math.max(0,nxt-xp)};
+}
+
+// ═══ SOUND ═══
+let actx=null;
+function getCtx(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();return actx;}
+function tone(f,s,d,t='sine',g=0.25){
+  try{const c=getCtx(),o=c.createOscillator(),gn=c.createGain();o.connect(gn);gn.connect(c.destination);o.type=t;o.frequency.value=f;gn.gain.setValueAtTime(g,c.currentTime+s);gn.gain.exponentialRampToValueAtTime(0.001,c.currentTime+s+d);o.start(c.currentTime+s);o.stop(c.currentTime+s+d+.05);}catch(e){}
+}
+const SFX={
+  correct:()=>{tone(523,0,.12);tone(659,.1,.12);tone(784,.2,.2);},
+  wrong:()=>{tone(300,0,.1,'square',.18);tone(220,.1,.2,'square',.18);},
+  levelup:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.2));},
+  complete:()=>{[523,587,659,784].forEach((f,i)=>tone(f,i*.07,.15));},
+  tap:()=>{tone(800,0,.04,'sine',.07);},
+  exampass:()=>{[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.1,.15));},
+  examfail:()=>{[330,294,262].forEach((f,i)=>tone(f,i*.2,.25,'sawtooth',.15));}
+};
+
+// ═══ LOGIC ═══
+function checkStreak(){
+  const today=new Date().toDateString(),yesterday=new Date(Date.now()-86400000).toDateString();
+  if(state.lastActive===today)return;
+  state.streak=(state.lastActive===yesterday)?state.streak+1:1;
+  state.lastActive=today;
+}
+function checkBadges(){
+  const s={xp:state.xp,streak:state.streak,perfectLessons:state.perfectLessons,examPassed:state.examPassed};
+  const nb=BADGES.filter(b=>!state.badges.includes(b.id)&&b.check(s)).map(b=>b.id);
+  if(nb.length){state.badges=[...state.badges,...nb];state.newBadge=nb[0];}
+}
+function gainXP(amt){
+  state.xp+=amt;
+  const info=getLevelInfo(state.xp);
+  if(info.lv>state.level){state.level=info.lv;setTimeout(()=>SFX.levelup(),200);}
+  state.xpToast='+'+amt+' XP 💰';
+  setTimeout(()=>{state.xpToast=null;render();},1700);
+}
+function shuffleArr(a){return[...a].sort(()=>Math.random()-.5);}
+function recordAnswer(id,correct){
+  const at=state.attempts[id]||{c:0,w:0};
+  if(correct)at.c++;else at.w++;
+  state.attempts[id]=at;
+  if(correct&&at.c>=3&&!state.mastered.includes(id)){
+    state.mastered.push(id);
+    resetDailyIfNewDay();
+    state.todayMastered=(state.todayMastered||0)+1;
+  }
+  if(!correct&&!state.weak.includes(id))state.weak.push(id);
+  if(!correct)state.hearts=Math.max(0,state.hearts-1);
+}
+function _startLesson(cat){
+  SFX.tap();
+  let pool=cat==='weak'?QS.filter(q=>state.weak.includes(q.id)):QS;
+  if(!pool.length)pool=QS;
+  const weak=pool.filter(q=>state.weak.includes(q.id));
+  const rest=shuffleArr(pool.filter(q=>!state.weak.includes(q.id)));
+  state.lessonCat=cat;
+  state.lessonQs=[...shuffleArr(weak),...rest].slice(0,10);
+  state.lessonIdx=0;state.lessonScore={c:0,w:0,xp:0};
+  state.lessonAnswered=false;state.lessonSelected=null;state.lessonDone=false;
+  state.screen='lesson';render();
+}
+function _answerLesson(idx){
+  if(state.lessonAnswered)return;
+  SFX.tap();
+  const q=state.lessonQs[state.lessonIdx];
+  const correct=idx===q.ans;
+  state.lessonSelected=idx;state.lessonAnswered=true;
+  if(correct){SFX.correct();state.lessonScore.c++;state.lessonScore.xp+=10;gainXP(10);}
+  else{SFX.wrong();state.lessonScore.w++;state.shaking=true;setTimeout(()=>{state.shaking=false;render();},380);}
+  recordAnswer(q.id,correct);
+  checkStreak();checkBadges();save();render();
+}
+function _nextLesson(){
+  SFX.tap();
+  if(state.lessonIdx+1>=state.lessonQs.length){
+    const pct=Math.round((state.lessonScore.c/state.lessonQs.length)*100);
+    if(pct===100){state.perfectLessons++;SFX.complete();}
+    state.totalLessons++;state.lessonDone=true;
+    checkBadges();save();render();
+  }else{
+    state.lessonIdx++;state.lessonAnswered=false;state.lessonSelected=null;render();
+  }
+}
+function _startExam(){
+  SFX.tap();
+  state.examQs=shuffleArr(QS).slice(0,20);
+  state.examIdx=0;state.examAnswers={};state.examAnswered=false;
+  state.examSelected=null;state.examTimeLeft=1200;state.examDone=false;state.examResult=null;
+  if(state.examTimer)clearInterval(state.examTimer);
+  state.examTimer=setInterval(()=>{
+    state.examTimeLeft--;
+    const tv=document.getElementById('timerVal');
+    if(tv){const m=Math.floor(state.examTimeLeft/60),s=state.examTimeLeft%60;tv.textContent=`${m}:${s.toString().padStart(2,'0')}`;}
+    if(state.examTimeLeft<=0){clearInterval(state.examTimer);_finishExam();}
+    else if(state.examTimeLeft<=120){const tb=document.getElementById('timerEl');if(tb)tb.classList.add('warn');}
+  },1000);
+  render();
+}
+function _answerExam(idx){
+  if(state.examAnswered)return;
+  SFX.tap();
+  const q=state.examQs[state.examIdx];
+  state.examSelected=idx;state.examAnswered=true;
+  state.examAnswers[state.examIdx]=idx;
+  if(idx===q.ans)SFX.correct();else SFX.wrong();
+  render();
+}
+function _nextExam(){
+  SFX.tap();
+  if(state.examIdx+1>=state.examQs.length)_finishExam();
+  else{state.examIdx++;state.examAnswered=false;state.examSelected=null;render();}
+}
+function _finishExam(){
+  if(state.examTimer)clearInterval(state.examTimer);
+  const score=state.examQs.reduce((acc,q,i)=>acc+(state.examAnswers[i]===q.ans?1:0),0);
+  const passed=score>=16;
+  if(passed){SFX.exampass();state.examPassed=true;}else SFX.examfail();
+  state.examScore=score;state.examDone=true;state.examResult={score,passed};
+  checkBadges();save();render();
+}
+
+// ═══ AUTH ═══
+function tryLogin(email,pass){
+  const s=JSON.parse(localStorage.getItem('rwd_users')||'{}');
+  if(!s[email])return'Nta konti ifite iyi email';
+  if(s[email].pass!==pass)return'Ijambo ryibanga siyo';
+  const ud=JSON.parse(localStorage.getItem('rwd_u_'+email)||'{}');
+  Object.assign(state,ud,{user:{name:s[email].name,email},screen:'home'});
+  checkStreak();save();return null;
+}
+function tryRegister(name,email,pass){
+  if(!name.trim())return'Andika amazina yawe';
+  if(!email.includes('@'))return'Email ntiyujuje ibisabwa';
+  if(pass.length<6)return'Ijambo ryibanga rigomba kuba nibura inyuguti 6';
+  const s=JSON.parse(localStorage.getItem('rwd_users')||'{}');
+  if(s[email])return'Email irakoresha konto nto';
+  s[email]={name,pass};
+  localStorage.setItem('rwd_users',JSON.stringify(s));
+  state.user={name,email};state.screen='home';
+  checkStreak();save();return null;
+}
+
+// ═══ HELPERS ═══
+function L(rw,en){return state.lang==='rw'?rw:en;}
+function heartsHTML(){return Array.from({length:5}).map((_,i)=>`<span class="heart-ico${i>=state.hearts?' empty':''}">❤️</span>`).join('');}
+function confetti(){const cols=['#58CC02','#1CB0F6','#FF9600','#FF4B4B','#CE82FF','#FFC800'];return Array.from({length:20}).map((_,i)=>`<div class="confetti-p" style="left:${Math.random()*100}%;top:${55+Math.random()*20}%;background:${cols[i%cols.length]};width:${7+Math.random()*8}px;height:${7+Math.random()*8}px;animation-delay:${Math.random()*.4}s;animation-duration:${.8+Math.random()*.5}s;border-radius:${Math.random()>.5?'50%':'2px'}"></div>`).join('');}
+
+function navBar(active){
+  const tabs=[['home','Ahabanza','Home',`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>`],['learn','Kwiga','Learn',`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>`],['exam','Isuzuma','Exam',`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>`],['profile','Umwirondoro','Profile',`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>`]];
+  return`<nav class="bottom-nav">${tabs.map(([id,rw,en,ico])=>`<button class="nav-btn${active===id?' active':''}" onclick="nav('${id}')">${ico}<span>${L(rw,en)}</span></button>`).join('')}</nav>`;
+}
+
+// ═══ DAILY GOAL & NOTIFICATIONS ═══
+let _notifyCheckTimer=null;
+function _msUntilTime(timeStr){
+  const[h,m]=timeStr.split(':').map(Number);
+  const now=new Date();
+  const target=new Date();
+  target.setHours(h,m,0,0);
+  if(target<=now)target.setDate(target.getDate()+1);
+  return target-now;
+}
+function scheduleNotification(){
+  if(_notifyCheckTimer)clearTimeout(_notifyCheckTimer);
+  if(!state.notifyEnabled)return;
+  const ms=_msUntilTime(state.notifyTime);
+  _notifyCheckTimer=setTimeout(async()=>{
+    try{
+      if(Notification.permission==='granted'){
+        const name=(state.user?.name||'Driver').split(' ')[0];
+        new Notification('🚗 RwandaDrive — '+L('Igihe cyo Kwiga!','Time to Study!'),{
+          body:L(`Murakaza neza ${name}! Komeza kwiga kugeza warangiza ikizamini.`,`Welcome back ${name}! Keep studying until you pass your exam.`),
+          icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🚗</text></svg>',
+          badge:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🚗</text></svg>',
+          tag:'rwandadrive-daily',
+          requireInteraction:false,
+        });
+      }
+    }catch(e){}
+    scheduleNotification(); // reschedule for next day
+  },ms);
+}
+async function toggleNotifications(){
+  if(state.notifyEnabled){
+    state.notifyEnabled=false;
+    if(_notifyCheckTimer)clearTimeout(_notifyCheckTimer);
+    save();render();return;
+  }
+  if(!('Notification' in window)){alert(L('Ikirangirira cyawe ntikwemera amatangazo.','Your browser does not support notifications.'));return;}
+  const perm=await Notification.requestPermission();
+  if(perm==='granted'){
+    state.notifyEnabled=true;
+    save();
+    scheduleNotification();
+    render();
+    // Show a sample notification immediately
+    new Notification('🚗 RwandaDrive — '+L('Byashyizwe!','Notifications On!'),{
+      body:L('Uzabona ikiburanisho buri munsi kuri '+state.notifyTime+'.','You will get a daily reminder at '+state.notifyTime+'.'),
+      tag:'rwandadrive-setup'
+    });
+  } else {
+    alert(L('Wemereza amatangazo muri igenamiterere rya sisitemu.','Please allow notifications in your system settings.'));
+  }
+}
+function setNotifyTime(t){state.notifyTime=t;save();if(state.notifyEnabled){scheduleNotification();}render();}
+function setDailyGoal(n){state.dailyGoal=parseInt(n)||10;save();render();}
+
+
+// ═══ SCREENS ═══
+function renderAuth(){
+  return`<div style="max-width:480px;margin:0 auto;background:#fff;min-height:100vh">
+<div class="auth-hero"><div style="font-size:72px;margin-bottom:14px">🚗</div><h1>RwandaDrive</h1><p style="opacity:.9;font-size:15px">Witegure gutsinda ikizamini cy'uruhushya!</p><p style="font-size:12px;opacity:.75;margin-top:5px">Master the road. Pass your exam.</p></div>
+<div style="padding:24px 20px">
+<div class="tab-switch"><button class="tab-btn${state.authMode==='login'?' active':''}" onclick="setAuthMode('login')">🔑 ${L('Injira','Sign In')}</button><button class="tab-btn${state.authMode==='register'?' active':''}" onclick="setAuthMode('register')">✨ ${L('Iyandikishe','Register')}</button></div>
+<h2 style="font-family:var(--font);font-weight:900;font-size:22px;margin-bottom:18px">${state.authMode==='login'?L('Murakaza neza!','Welcome back!'):L('Fungura konti','Create account')}</h2>
+<div id="auth-err"></div>
+${state.authMode==='register'?`<div class="input-wrap"><label>${L('Amazina yuzuye','Full Name')}</label><input id="inp-name" placeholder="${L('Amazina yawe...','Your full name...')}" type="text"/></div>`:''}
+<div class="input-wrap"><label>Email</label><input id="inp-email" placeholder="email@example.com" type="email"/></div>
+<div class="input-wrap"><label>${L('Ijambo ryibanga','Password')}</label><input id="inp-pass" placeholder="••••••••" type="password" onkeydown="if(event.key==='Enter')doAuth()"/></div>
+<button class="btn btn-green" onclick="doAuth()">${state.authMode==='login'?'🚀 '+L('Injira','Sign In'):'🎉 '+L('Fungura Konti','Create Account')}</button>
+<div style="margin-top:18px;background:var(--bg);border-radius:var(--rl);padding:14px">
+<div style="font-family:var(--font);font-weight:900;font-size:13px;margin-bottom:8px">✨ ${L('Ibiri muri iyi porogaramu:','What you get:')}</div>
+${['🎯 '+L('Ibibazo 327 by\'ukuri','327 real exam questions'),'🔥 '+L('Sisitemu ya XP n\'iminsi y\'umwete','XP & daily streaks'),'🏆 '+L('Imidari & ibyakozwe','Badges & achievements'),'📊 '+L('Gukurikirana aho ugeze','Progress tracking'),'🌍 '+L('Ikinyarwanda & Icyongereza','Kinyarwanda & English'),'🎓 '+L('Ikizamini cya nyirizina','Full exam simulation')].map(f=>`<div style="font-size:13px;color:var(--muted);margin-bottom:5px">${f}</div>`).join('')}
+</div></div></div>`;
+}
+
+function renderHome(){
+  const{lv,pct,toNext}=getLevelInfo(state.xp);
+  const mastered=state.mastered.length,total=QS.length;
+  const pctMastered=Math.round((mastered/total)*100);
+  const h=new Date().getHours();
+  const greet=state.lang==='rw'?(h<12?'Mwaramutse':h<17?'Mwiriwe':'Muraho'):(h<12?'Good morning':h<17?'Good afternoon':'Good evening');
+  const name=(state.user?.name||'Driver').split(' ')[0];
+  resetDailyIfNewDay();
+  const todayDone=state.todayMastered||0;
+  const goal=state.dailyGoal||10;
+  const goalPct=Math.min(100,Math.round((todayDone/goal)*100));
+  const goalDone=todayDone>=goal;
+  return`
+<div class="top-nav"><div class="logo">🚗 RwandaDrive</div><div style="display:flex;gap:8px;align-items:center"><button class="pill pill-lang" onclick="toggleLang()">🌍 ${state.lang==='rw'?'EN':'RW'}</button><button onclick="nav('profile')" style="background:${state.notifyEnabled?'#58CC02':'#eee'};border:none;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px" title="${L('Amatangazo','Notifications')}">${state.notifyEnabled?'🔔':'🔕'}</button><span class="pill pill-orange">🔥 ${state.streak}</span></div></div>
+<div class="page">
+<div style="margin-bottom:18px"><h1 style="font-family:var(--font);font-size:24px;font-weight:900;margin-bottom:3px">${greet}, ${name}! 👋</h1><p style="color:var(--muted);font-size:14px">${L('Komeza kwiga kugeza impinduka yawe!','Keep learning until you pass!')}</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
+<div class="stat-box"><div class="stat-val" style="color:#A560D4">${lv}</div><div class="stat-lbl">${L('Urwego','Level')}</div></div>
+<div class="stat-box"><div class="stat-val" style="color:var(--orange-d)">${state.xp}</div><div class="stat-lbl">XP</div></div>
+<div class="stat-box"><div style="font-size:13px;margin-top:2px">${'❤️'.repeat(Math.min(state.hearts,5))}${'🖤'.repeat(Math.max(0,5-state.hearts))}</div><div class="stat-lbl">${L('Imitima','Hearts')}</div></div>
+</div>
+<div class="lvl-card"><div style="display:flex;justify-content:space-between;margin-bottom:7px"><span style="font-family:var(--font);font-weight:900;font-size:14px">⭐ ${L(`Urwego ${lv}`,`Level ${lv}`)}</span><span style="font-size:12px;color:var(--muted)">${toNext>0?`${toNext} XP ${L('bisigaye','to go')}`:'🏆 Max!'}</span></div><div class="prog" style="height:12px"><div class="prog-fill" style="width:${pct}%"></div></div></div>
+<div class="goal-card" style="background:${goalDone?'linear-gradient(135deg,#F0FDE4,#E4FAD1)':'#fff'};border:2px solid ${goalDone?'var(--green)':'var(--border)'}">
+  <div style="font-size:38px">${goalDone?'🏆':'🎯'}</div>
+  <div style="flex:1;pointer-events:none">
+    <div style="font-family:var(--font);font-weight:900;font-size:15px;margin-bottom:2px;color:${goalDone?'var(--green-d)':'var(--text)'}">
+      ${goalDone?L('Intego Yakozwe! 🎉','Goal Achieved! 🎉'):L('Intego ya Buri Munsi','Daily Goal')}
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:7px">${L(`Yamenye ${todayDone}/${goal} uyu munsi`,`Mastered ${todayDone}/${goal} today`)} · ${L(`Byose: ${mastered}/${total}`,`Total: ${mastered}/${total}`)}</div>
+    <div class="prog" style="height:9px"><div class="prog-fill" style="width:${goalPct}%;background:${goalDone?'var(--green)':'var(--blue)'}"></div></div>
+  </div>
+  <div style="font-family:var(--font);font-weight:900;font-size:20px;color:${goalDone?'var(--green)':'var(--blue)'}">${goalPct}%</div>
+</div>
+<button class="btn btn-green" onclick="nav('learn')">📚 ${L('Komeza Kwiga','Continue Learning')}</button>
+${state.weak.length>0?`<button class="btn btn-blue" onclick="startLesson('weak')">🔁 ${L(`Subiramo Ibibazo Bigoye (${state.weak.length})`,`Practice Weak Questions (${state.weak.length})`)}</button>`:''}
+${pctMastered>=50?`<button class="btn btn-dark" onclick="nav('exam')">🎓 ${L('Fata Ikizamini','Take Final Exam')}</button>`:`<div class="lock-card"><div style="font-size:28px;margin-bottom:7px">🔒</div><div style="font-family:var(--font);font-weight:900;font-size:14px;margin-bottom:4px">${L('Ikizamini Gifunguka iyo umaze kwiga nibura 50%','Exam Unlocks at 50%')}</div><div style="font-size:12px;color:var(--muted)">${L(`Ufite ${pctMastered}% — Komeza kwiga!`,`You're at ${pctMastered}% — Keep studying!`)}</div></div>`}
+</div>${navBar('home')}`;
+}
+
+function renderLearn(){
+  return`
+<div class="top-nav"><h2 style="font-family:var(--font);font-weight:900;font-size:19px">📚 ${L('Kwiga','Learn')}</h2><span class="pill pill-orange">💰 ${state.xp} XP</span></div>
+<div class="page">
+<p style="color:var(--muted);font-size:14px;margin-bottom:16px">${L('Hitamo uburyo bwo kwiga.','Choose how to study.')}</p>
+<button class="cat-card" onclick="startLesson('all')"><div class="cat-icon" style="pointer-events:none; background:#4ECDC422">📋</div><div style="flex:1;pointer-events:none"><div style="font-family:var(--font);font-weight:900;font-size:16px;margin-bottom:5px">${L("Ibibazo Byose 327","All 327 Questions")}</div><div class="prog" style="height:7px;margin-bottom:3px"><div class="prog-fill" style="width:${Math.round((state.mastered.length/QS.length)*100)}%"></div></div><div style="font-size:11px;color:var(--muted);font-weight:700">${state.mastered.length}/${QS.length} ${L('yamenye','mastered')} • ${Math.round((state.mastered.length/QS.length)*100)}%</div></div><span style="color:var(--light);font-size:22px;pointer-events:none">›</span></button>
+<button class="cat-card" onclick="startLesson('shuffle')" style="border-color:var(--blue)"><div class="cat-icon" style="pointer-events:none; background:#1CB0F622">🎲</div><div style="flex:1;pointer-events:none"><div style="font-family:var(--font);font-weight:900;font-size:16px;margin-bottom:5px">${L("Ibibazo Bivanze","Random Mix")}</div><div style="font-size:11px;color:var(--muted);font-weight:700">${L('10 ibibazo byitoranijwe','10 random questions')}</div></div><span style="color:var(--light);font-size:22px;pointer-events:none">›</span></button>
+${state.weak.length>0?`<button class="cat-card" onclick="startLesson('weak')" style="border-color:var(--orange)"><div class="cat-icon" style="pointer-events:none; background:#FF960022">🔁</div><div style="flex:1;pointer-events:none"><div style="font-family:var(--font);font-weight:900;font-size:16px;margin-bottom:5px">${L('Ibibazo Bigoye','Review Weak Areas')}</div><div style="font-size:11px;color:var(--orange);font-weight:700">${state.weak.length} ${L('ibibazo bisigaye','questions need review')}</div></div><span style="color:var(--orange);font-size:22px;pointer-events:none">›</span></button>`:''}
+<div style="background:var(--bg);border-radius:var(--rl);padding:14px;margin-top:4px"><div style="font-family:var(--font);font-weight:900;font-size:13px;margin-bottom:7px">💡 ${L('Uburyo bwo Kwiga','How it works')}</div><div style="font-size:12px;color:var(--muted);line-height:1.7">${[L('Subiza neza inshuro 3 kugira ngo ubashye ikibazo','Answer correctly 3× to master a question'),L('Ibibazo wasubije nabi bigaruka inshuro nyinshi','Wrong answers return more often'),L('Uzuza 50% mbere yo gufata ikizamini','Complete 50% before the final exam')].map(t=>`• ${t}`).join('<br>')}</div></div>
+</div>${navBar('learn')}`;
+}
+
+function renderLesson(){
+  const qs=state.lessonQs,idx=state.lessonIdx,total=qs.length;
+  if(!total)return`<div style="text-align:center;padding:60px 20px"><div style="font-size:48px;margin-bottom:16px">😅</div><h2 style="font-family:var(--font)">${L('Nta bibazo bibonetse','No questions found')}</h2><button class="btn btn-outline" onclick="nav('learn')" style="margin-top:16px">← ${L('Subira Inyuma','Back')}</button></div>`;
+  if(state.lessonDone){
+    const{c,w,xp:xpEarned}=state.lessonScore;
+    const pct=Math.round((c/total)*100);
+    const perfect=pct===100;
+    return`<div class="complete-wrap">${perfect?confetti():''}<span class="big-emoji">${perfect?'🌟':pct>=70?'💪':'📖'}</span><h1 style="font-family:var(--font);font-weight:900;font-size:26px;margin-bottom:8px">${perfect?L('Ibanze! Nta kosa!','Perfect! No Mistakes!'):pct>=70?L('Biragenze neza!','Great Job!'):L('Komeza Kwiga!','Keep Practicing!')}</h1><p style="color:var(--muted);font-size:15px;margin-bottom:28px">${L(`Wabonye ${c} kuri ${total}`,`You got ${c} out of ${total} correct`)}</p><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:28px"><div style="background:var(--green-bg);border:2px solid var(--green);border-radius:var(--rl);padding:14px;text-align:center"><div style="font-family:var(--font);font-weight:900;font-size:28px;color:var(--green-d)">${c}</div><div style="font-size:11px;color:var(--muted)">${L('Neza','Correct')}</div></div><div style="background:#FFF0F0;border:2px solid var(--red);border-radius:var(--rl);padding:14px;text-align:center"><div style="font-family:var(--font);font-weight:900;font-size:28px;color:var(--red)">${w}</div><div style="font-size:11px;color:var(--muted)">${L('Nabi','Wrong')}</div></div><div style="background:#FFF9E6;border:2px solid var(--yellow);border-radius:var(--rl);padding:14px;text-align:center"><div style="font-family:var(--font);font-weight:900;font-size:28px;color:#7A5000">+${xpEarned}</div><div style="font-size:11px;color:var(--muted)">XP</div></div></div><button class="btn btn-green" onclick="nav('learn')">✅ ${L('Rangiza Isomo','Finish Lesson')}</button><button class="btn btn-outline" onclick="_startLesson(state.lessonCat)">🔁 ${L('Subira Gukora','Try Again')}</button></div>`;
+  }
+  const q=qs[idx];
+  const progress=Math.round((idx/total)*100);
+  return`<div style="min-height:100vh;display:flex;flex-direction:column;background:#fff">
+<div style="padding:12px 16px;border-bottom:2px solid var(--border);background:#fff;position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px">
+<button onclick="nav('learn')" style="background:none;border:none;cursor:pointer;font-size:20px;color:var(--light);padding:2px 6px;border-radius:8px">✕</button>
+<div style="flex:1"><div class="prog" style="height:12px"><div class="prog-fill" style="width:${progress}%"></div></div></div>
+<div class="hearts">${heartsHTML()}</div>
+</div>
+<div style="flex:1;padding:14px 16px">
+<div style="margin-bottom:12px"><span style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase">${L('Ikibazo','Question')} ${idx+1}/${total}</span></div>
+<div class="q-card${state.shaking?' shake':''}">${q.image ? `<img src="questions/${q.image}" alt="Question Image" style="display:block;margin:0 auto 12px auto;max-height:160px;max-width:100%;border-radius:var(--r);object-fit:contain"/>` : ''}<div class="q-text">${q.q}</div></div>
+<div>${q.opts.map((opt,i)=>{let cls='opt-btn';if(state.lessonAnswered){if(i===q.ans)cls+=' correct';else if(i===state.lessonSelected)cls+=' wrong';}else if(i===state.lessonSelected)cls+=' selected';return`<button class="${cls}" onclick="answerLesson(${i})" ${state.lessonAnswered?'disabled':''}><span class="opt-letter">${['A','B','C','D'][i]}</span><span style="flex:1;line-height:1.4">${opt}</span>${state.lessonAnswered&&i===q.ans?'<span>✅</span>':''}${state.lessonAnswered&&i===state.lessonSelected&&i!==q.ans?'<span>❌</span>':''}</button>`;}).join('')}</div>
+</div>
+${state.lessonAnswered?`<div class="feedback-bar ${state.lessonSelected===q.ans?'ok':'bad'}"><div class="feedback-title">${state.lessonSelected===q.ans?'🎉 '+L('Ni byo!','Correct!'):'😔 '+L('Ntabwo ari byo','Incorrect')}</div><div class="feedback-exp">${q.fact}</div><button class="btn ${state.lessonSelected===q.ans?'btn-green':'btn-red'}" onclick="nextLesson()" style="margin-bottom:0">${L('Komeza →','Continue →')}</button></div>`:''}
+</div>`;
+}
+
+function renderExam(){
+  const overallPct=Math.round((state.mastered.length/QS.length)*100);
+  if(!state.examQs.length){
+    return`<div class="top-nav"><button onclick="nav('home')" style="background:none;border:none;cursor:pointer;font-size:22px;color:var(--muted)">←</button><h2 style="font-family:var(--font);font-weight:900">🎓 ${L('Isuzuma','Exam')}</h2><div style="width:36px"></div></div>
+<div class="page">
+<div style="background:#1A1A2E;border-radius:var(--rxl);padding:26px;text-align:center;margin-bottom:16px;color:#fff"><div style="font-size:60px;margin-bottom:12px">🎓</div><h1 style="font-family:var(--font);font-weight:900;font-size:22px;margin-bottom:6px">${L('Isuzuma rya Nyirizina','Final Driving Exam')}</h1><p style="opacity:.8;font-size:14px">${L('Witeguye? Niyo nzira!','Are you ready? This is it!')}</p></div>
+<div class="card">
+<h3 style="font-family:var(--font);font-weight:900;font-size:16px;margin-bottom:12px">📋 ${L("Amategeko y'Isuzuma",'Exam Rules')}</h3>
+${[['❓',L('Ibibazo 20 byose','20 questions total')],['✅',L('Ugomba 16/20 kugira ngo upite (80%)','Need 16/20 to pass (80%)')],['⏱️',L("Iminota 20 y'igihe",'20 minutes time limit')],['🎯',L("Isa n'isuzuma rya nyirizina","Simulates the real Rwanda exam")]].map(([ico,txt])=>`<div style="display:flex;gap:10px;margin-bottom:8px"><span style="font-size:16px">${ico}</span><span style="font-size:13px;color:var(--muted)">${txt}</span></div>`).join('')}
+</div>
+${overallPct>=50?`<button class="btn btn-dark" onclick="startExam()">🚀 ${L('Tangira Isuzuma','Start Exam')}</button>`:`<div style="background:#FFF0F0;border:2px solid var(--red);border-radius:var(--rl);padding:18px;text-align:center"><div style="font-size:38px;margin-bottom:8px">🔒</div><div style="font-family:var(--font);font-weight:900;font-size:15px;margin-bottom:5px">${L('Isuzuma Rifunguka kuri 50%','Exam Requires 50% Progress')}</div><div style="font-size:13px;color:var(--muted)">${L(`Ufite ${overallPct}%`,`You're at ${overallPct}%`)} — ${L('Komeza kwiga!','Keep studying!')}</div><button class="btn btn-green" onclick="nav('learn')" style="margin-top:14px">📚 ${L('Garuka Kwiga','Back to Study')}</button></div>`}
+</div>${navBar('exam')}`;
+  }
+  if(state.examDone&&state.examResult){
+    const{score,passed}=state.examResult;
+    return`<div class="page" style="text-align:center;padding-top:44px">${passed?confetti():''}<span class="big-emoji">${passed?'🎓':'😔'}</span><h1 style="font-family:var(--font);font-weight:900;font-size:28px;margin-bottom:8px;color:${passed?'var(--green-d)':'var(--red)'}">${passed?L('Warangije neza!','You Passed!'):L('Wananiwe','Not Quite')}</h1><p style="color:var(--muted);font-size:15px;margin-bottom:26px">${L(`Wabonye ${score} kuri 20`,`You scored ${score} out of 20`)}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px"><div style="background:${passed?'var(--green-bg)':'#FFF0F0'};border:2px solid ${passed?'var(--green)':'var(--red)'};border-radius:var(--rl);padding:18px"><div style="font-family:var(--font);font-weight:900;font-size:44px;color:${passed?'var(--green-d)':'var(--red)'}">${score}</div><div style="font-size:12px;color:var(--muted)">${L('Neza','Correct')}</div></div><div style="background:var(--bg);border:2px solid var(--border);border-radius:var(--rl);padding:18px"><div style="font-family:var(--font);font-weight:900;font-size:44px">${Math.round((score/20)*100)}%</div><div style="font-size:12px;color:var(--muted)">${L('Amanota','Score')}</div></div></div>${passed?`<div style="background:var(--green-bg);border:2px solid var(--green);border-radius:var(--rl);padding:16px;margin-bottom:20px"><div style="font-size:30px;margin-bottom:6px">🏆</div><div style="font-family:var(--font);font-weight:900;font-size:16px;color:var(--green-d);margin-bottom:4px">${L('Witeguye Isuzuma rya Nyirizina!','Ready for the Real Test!')}</div><div style="font-size:13px;color:var(--muted)">${L('Genda RURA cyangwa ishuri ry\'imodoka ukore isuzuma ryawe.','Head to RURA or your driving school for the real exam.')}</div></div>`:`<div style="background:#FFF0F0;border:2px solid var(--red);border-radius:var(--rl);padding:14px;margin-bottom:20px;font-size:13px;color:var(--muted);line-height:1.6">${L(`Ugomba nibura 16 kugira ngo upite. Wabonyeho ${score}. Garuka kwiga ibibazo bigoye.`,`You need at least 16 to pass. You got ${score}. Review weak areas and try again.`)}</div>`}<button class="btn btn-green" onclick="resetExam();nav('learn')">📚 ${L('Garuka Kwiga','Back to Study')}</button>${!passed?`<button class="btn btn-blue" onclick="startExam()">🔁 ${L('Subiramo Isuzuma','Retake Exam')}</button>`:''}</div>`;
+  }
+  const q=state.examQs[state.examIdx];
+  if(!q)return'';
+  const m=Math.floor(state.examTimeLeft/60),s=state.examTimeLeft%60;
+  return`<div style="min-height:100vh;display:flex;flex-direction:column;background:#fff">
+<div class="exam-bar"><span style="color:#fff;font-family:var(--font);font-weight:800;font-size:13px">${state.examIdx+1}/20</span><div style="flex:1;margin:0 10px;background:rgba(255,255,255,.2);border-radius:99px;height:7px"><div style="height:100%;background:var(--green);border-radius:99px;width:${(state.examIdx/20)*100}%;transition:width .3s"></div></div><span class="timer" id="timerEl">⏱ <span id="timerVal">${m}:${s.toString().padStart(2,'0')}</span></span></div>
+<div style="flex:1;padding:14px 16px">
+<div class="q-card"><div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:7px;text-transform:uppercase">${L('Ikibazo','Question')} ${state.examIdx+1}</div>${q.image ? `<img src="questions/${q.image}" alt="Question Image" style="display:block;margin:0 auto 12px auto;max-height:160px;max-width:100%;border-radius:var(--r);object-fit:contain"/>` : ''}<div class="q-text">${q.q}</div></div>
+${q.opts.map((opt,i)=>{let cls='opt-btn';if(state.examAnswered){if(i===q.ans)cls+=' correct';else if(i===state.examSelected)cls+=' wrong';}return`<button class="${cls}" onclick="answerExam(${i})" ${state.examAnswered?'disabled':''}><span class="opt-letter">${['A','B','C','D'][i]}</span><span style="flex:1;line-height:1.4">${opt}</span></button>`;}).join('')}
+</div>
+${state.examAnswered?`<div class="feedback-bar ${state.examSelected===q.ans?'ok':'bad'}"><div class="feedback-title">${state.examSelected===q.ans?'✅ '+L('Ni byo!','Correct!'):'❌ '+L('Ntabwo ari byo','Incorrect')}</div><button class="btn ${state.examSelected===q.ans?'btn-green':'btn-red'}" onclick="nextExam()" style="margin-bottom:0">${state.examIdx+1>=20?L('🎓 Rangiza Isuzuma','🎓 Finish Exam'):L('Komeza →','Next →')}</button></div>`:''}
+</div>`;
+}
+
+function renderProfile(){
+  const{lv,pct,toNext}=getLevelInfo(state.xp);
+  const earned=state.badges;
+  return`<div class="top-nav"><h2 style="font-family:var(--font);font-weight:900;font-size:19px">👤 ${L('Umwirondoro','Profile')}</h2><button onclick="doLogout()" style="background:none;border:none;cursor:pointer;color:var(--red);font-family:var(--font);font-weight:800;font-size:13px">${L('Sohoka','Logout')}</button></div>
+<div class="page">
+<div style="text-align:center;margin-bottom:20px"><div class="avatar">${(state.user?.name||'U')[0].toUpperCase()}</div><div style="font-family:var(--font);font-weight:900;font-size:20px;margin-bottom:3px">${state.user?.name||'Driver'}</div><div style="color:var(--muted);font-size:13px;margin-bottom:10px">${state.user?.email||''}</div><div style="display:flex;justify-content:center;gap:8px"><span class="pill" style="background:var(--purple);color:#fff">⭐ ${L(`Urwego ${lv}`,`Level ${lv}`)}</span><span class="pill pill-orange">🔥 ${state.streak} ${L('iminsi','days')}</span></div></div>
+<div class="lvl-card"><div style="display:flex;justify-content:space-between;margin-bottom:7px"><span style="font-family:var(--font);font-weight:900;font-size:14px">${L(`Urwego ${lv}`,`Level ${lv}`)}</span><span style="font-size:12px;color:var(--muted)">${toNext>0?`${toNext} XP ${L('bisigaye','to go')}`:'🏆 Max!'}</span></div><div class="prog" style="height:12px"><div class="prog-fill" style="width:${pct}%"></div></div></div>
+<h3 style="font-family:var(--font);font-weight:900;font-size:16px;margin-bottom:10px">📊 ${L('Imibare Yawe','Your Stats')}</h3>
+<div class="stat-grid">
+${[{v:`${state.mastered.length}/${QS.length}`,l:L('Yamenye','Mastered'),i:'🎯'},{v:state.totalLessons||0,l:L('Amasomo','Lessons'),i:'📚'},{v:state.streak||0,l:L("Iminsi y'Umwete",'Streak'),i:'🔥'},{v:state.xp,l:'XP',i:'💰'},{v:state.examPassed?'✅':'❌',l:L('Isuzuma','Exam'),i:'🎓'},{v:state.examScore?`${state.examScore}/20`:'—',l:L('Amanota Menshi','Best Score'),i:'🏆'}].map(s=>`<div class="stat-tile"><div style="font-size:18px;margin-bottom:3px">${s.i}</div><div class="stat-tile-val">${s.v}</div><div class="stat-tile-lbl">${s.l}</div></div>`).join('')}
+</div>
+<h3 style="font-family:var(--font);font-weight:900;font-size:16px;margin-bottom:10px">🏅 ${L('Imidari Yawe','Your Badges')} <span style="font-family:var(--body);font-weight:600;font-size:13px;color:var(--muted)">${earned.length}/${BADGES.length}</span></h3>
+${BADGES.map(b=>`<div class="badge-row${earned.includes(b.id)?' earned':' locked'}"><span style="font-size:26px">${b.icon}</span><div><div style="font-family:var(--font);font-weight:800;font-size:14px">${L(b.rw,b.en)}</div><div style="font-size:11px;color:${earned.includes(b.id)?'var(--green)':'var(--light)'};font-weight:700">${earned.includes(b.id)?'✅ '+L('Wabikeye!','Earned!'):'🔒 '+L('Bifunze','Locked')}</div></div></div>`).join('')}
+
+<div style="margin-top:16px;background:var(--bg);border-radius:var(--rl);padding:16px">
+  <h3 style="font-family:var(--font);font-weight:900;font-size:15px;margin-bottom:14px">🔔 ${L("Amatangazo y'Buri Munsi",'Daily Reminder')}</h3>
+  <div style="background:#fff;border-radius:var(--r);border:2px solid ${state.notifyEnabled?'var(--green)':'var(--border)'};padding:14px;margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div>
+        <div style="font-family:var(--font);font-weight:800;font-size:14px">${state.notifyEnabled?'🔔 '+L('Amatangazo Arashyizweho','Reminders Active'):'🔕 '+L('Amatangazo Atarashyizweho','Reminders Off')}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">${state.notifyEnabled?L('Uzabazwa kuri','You\'ll be reminded at')+' '+state.notifyTime:L('Fungura kugira ngo uhabwe ikiburanisho buri munsi','Enable to get a daily study nudge')}</div>
+      </div>
+      <button onclick="toggleNotifications()" style="border:none;border-radius:22px;padding:8px 16px;font-family:var(--font);font-weight:800;font-size:13px;cursor:pointer;background:${state.notifyEnabled?'var(--red)':'var(--green)'};color:#fff">${state.notifyEnabled?L('Siba','Turn Off'):L('Fungura','Enable')}</button>
+    </div>
+    ${state.notifyEnabled?`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border)">
+      <div>
+        <div style="font-family:var(--font);font-weight:700;font-size:13px">⏰ ${L('Igihe cy\'Ikiburanisho','Reminder Time')}</div>
+        <div style="font-size:11px;color:var(--muted)">${L('Hitamo igihe cyiza kuwe','Choose your preferred time')}</div>
+      </div>
+      <input type="time" value="${state.notifyTime}" onchange="setNotifyTime(this.value)" style="border:2px solid var(--green);border-radius:8px;padding:6px 10px;font-family:var(--font);font-weight:700;font-size:14px;color:var(--green-d);background:#F0FDE4;outline:none"/>
+    </div>`:``}
+  </div>
+
+  <h3 style="font-family:var(--font);font-weight:900;font-size:15px;margin-bottom:12px">🎯 ${L('Intego ya Buri Munsi','Daily Goal')}</h3>
+  <div style="background:#fff;border-radius:var(--r);border:2px solid var(--border);padding:14px;margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div style="font-family:var(--font);font-weight:800;font-size:14px">${L('Ibibazo ngomba kubara','Questions to master per day')}</div>
+      <div style="font-family:var(--font);font-weight:900;font-size:22px;color:var(--blue)">${state.dailyGoal||10}</div>
+    </div>
+    <input type="range" min="5" max="50" step="5" value="${state.dailyGoal||10}" oninput="setDailyGoal(this.value)" style="width:100%;accent-color:var(--blue);height:6px"/>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px"><span>5</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--border)">
+    <div><div style="font-family:var(--font);font-weight:800;font-size:14px">${L('Indimi','Language')}</div><div style="font-size:12px;color:var(--muted)">${state.lang==='rw'?'🇷🇼 Kinyarwanda':'🇬🇧 English'}</div></div>
+    <button onclick="toggleLang()" class="btn btn-outline" style="width:auto;padding:8px 14px;font-size:13px">${L('Hindura','Switch')}</button>
+  </div>
+  <button onclick="clearData()" class="btn btn-red" style="font-size:13px;padding:10px;margin-top:4px">🗑️ ${L('Siba Amakuru Yose','Clear All Data')}</button>
+</div>
+
+<button class="btn btn-red" onclick="doLogout()" style="margin-top:6px">🚪 ${L('Sohoka','Sign Out')}</button>
+</div>${navBar('profile')}`;
+}
+
+// ═══ MAIN RENDER ═══
+function render(){
+  const app=document.getElementById('app');
+  let html='';
+  if(!state.user){html=renderAuth();}
+  else if(state.screen==='lesson'){html=renderLesson();}
+  else if(state.screen==='exam'){html=renderExam();}
+  else{html=`<div style="min-height:100vh">${state.screen==='home'?renderHome():state.screen==='learn'?renderLearn():state.screen==='profile'?renderProfile():renderHome()}</div>`;}
+  app.innerHTML=html;
+  if(state.xpToast){const t=document.createElement('div');t.className='xp-toast';t.textContent=state.xpToast;document.body.appendChild(t);setTimeout(()=>t.remove(),1700);}
+  if(state.newBadge){
+    const b=BADGES.find(x=>x.id===state.newBadge);
+    if(b){
+      const overlay=document.createElement('div');overlay.className='overlay';
+      overlay.innerHTML=`<div class="modal"><div style="font-size:72px;margin-bottom:10px;display:block;animation:popIn .5s cubic-bezier(.34,1.56,.64,1)">${b.icon}</div><div style="font-family:var(--font);font-weight:900;font-size:13px;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">🎉 ${L('Indari Nshya!','New Badge!')}</div><div style="font-family:var(--font);font-weight:900;font-size:22px;margin-bottom:8px">${L(b.rw,b.en)}</div><div style="color:var(--muted);font-size:15px;margin-bottom:24px">${L("Wabikeye indari nshya!","You've earned a new badge!")}</div><button class="btn btn-green" onclick="dismissBadge()">🚀 ${L('Komeza!','Keep Going!')}</button></div>`;
+      document.body.appendChild(overlay);
+    }
+  }
+}
+
+// ═══ GLOBAL ACTIONS ═══
+window.nav=function(screen){SFX.tap();if(screen==='exam'&&!state.examDone)state.examQs=[];state.screen=screen;render();};
+window.toggleLang=function(){state.lang=state.lang==='rw'?'en':'rw';save();render();};
+window.setAuthMode=function(m){state.authMode=m;render();};
+window.doAuth=function(){
+  SFX.tap();
+  const email=(document.getElementById('inp-email')||{}).value||'';
+  const pass=(document.getElementById('inp-pass')||{}).value||'';
+  const name=(document.getElementById('inp-name')||{}).value||'';
+  const err=state.authMode==='register'?tryRegister(name,email,pass):tryLogin(email,pass);
+  if(err){const d=document.getElementById('auth-err');if(d)d.innerHTML=`<div class="err-box">⚠️ ${err}</div>`;}
+  else{checkBadges();save();render();}
+};
+window.startLesson=function(cat){_startLesson(cat);};
+window.answerLesson=function(i){_answerLesson(i);};
+window.nextLesson=function(){_nextLesson();};
+window.startExam=function(){_startExam();};
+window.answerExam=function(i){_answerExam(i);};
+window.nextExam=function(){_nextExam();};
+window.resetExam=function(){state.examQs=[];state.examDone=false;state.examResult=null;};
+window.doLogout=function(){
+  SFX.tap();
+  if(state.user)localStorage.setItem('rwd_u_'+state.user.email,JSON.stringify({xp:state.xp,level:state.level,streak:state.streak,hearts:state.hearts,lastActive:state.lastActive,mastered:state.mastered,attempts:state.attempts,weak:state.weak,badges:state.badges,perfectLessons:state.perfectLessons,totalLessons:state.totalLessons,examPassed:state.examPassed,examScore:state.examScore,lang:state.lang}));
+  state.user=null;state.screen='auth';state.examQs=[];
+  if(state.examTimer)clearInterval(state.examTimer);
+  render();
+};
+window.clearData=function(){
+  if(confirm(L('Siba amakuru yose? Ntabwo bisubizwa.','Clear all progress? This cannot be undone.'))){
+    const email=state.user?.email;
+    if(email)localStorage.removeItem('rwd_u_'+email);
+    Object.assign(state,{xp:0,level:1,streak:0,hearts:5,mastered:[],attempts:{},weak:[],badges:[],perfectLessons:0,totalLessons:0,examPassed:false,examScore:null});
+    save();render();
+  }
+};
+window.dismissBadge=function(){state.newBadge=null;document.querySelectorAll('.overlay').forEach(e=>e.remove());save();render();};
+window.toggleNotifications=function(){toggleNotifications();};
+window.setNotifyTime=function(t){setNotifyTime(t);};
+window.setDailyGoal=function(n){setDailyGoal(n);};
+
+// ═══ INIT ═══
+load();
+if(state.user)checkStreak();
+if(state.user&&state.notifyEnabled)scheduleNotification();
+try{render();}catch(e){
+  document.getElementById('app').innerHTML=`<div style="padding:40px 24px;text-align:center;font-family:sans-serif"><div style="font-size:52px;margin-bottom:16px">⚠️</div><h2 style="margin-bottom:8px">Something went wrong</h2><p style="color:#888;margin-bottom:20px">Error: ${e.message}</p><button onclick="localStorage.clear();location.reload()" style="background:#58CC02;color:white;border:none;padding:14px 28px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer">🔄 Reset & Reload</button></div>`;
+}
+
+</script>
+</body>
+</html>

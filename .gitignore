@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.zip
+driving_exam_app_temp/
+pdf_text.txt
+questions.pdf
+*.log
